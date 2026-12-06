@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard สรุปยอดขาย ต.ค. - พ.ย. 2569 | บริษัท พัฒนาสิน ไทยเทรดดิ้ง จำกัด</title>
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 50%, #eef2ff 100%);
+      min-height: 100vh;
+      color: #1e293b;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .tab-active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+    .tab-inactive {
+      background: rgba(255, 255, 255, 0.6);
+      color: #475569;
+    }
+    .tab-inactive:hover {
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased pb-12">
+
+  <!-- Top Navigation / Header -->
+  <header class="glass-header sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-md shadow-blue-600/20">PTS</span>
+          <h1 id="headerTitle" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            บริษัท พัฒนาสิน ไทยเทรดดิ้ง จำกัด
+          </h1>
+        </div>
+        <p id="headerSub" class="text-xs sm:text-sm text-slate-500 mt-1">
+          รายงานสรุปผลการดำเนินงานและยอดขายเทียบเป้าหมาย ประจำเดือน ตุลาคม – พฤศจิกายน 2569 (หน้าร้านอุดร · ขายส่งอุดร)
+        </p>
+      </div>
+
+      <!-- Scope Switcher -->
+      <div class="flex items-center bg-slate-200/70 p-1 rounded-xl self-start md:self-auto">
+        <button id="btnPtsOnly" onclick="switchScope('pts')" class="tab-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+          พัฒนาสิน ไทยเทรดดิ้ง (อุดร)
+        </button>
+        <button id="btnAllBranches" onclick="switchScope('all')" class="tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+          รวมทั้งเครือ (+หนองคาย)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
+
+    <!-- Executive Hero Summary Cards (Oct vs Nov + Combined 2 Months) -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      
+      <!-- Card 1: October 2569 -->
+      <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
+            ตุลาคม 2569 (26 วันทำการ)
+          </span>
+          <span id="octBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">
+            77.0% ของเป้า
+          </span>
+        </div>
+        <div class="mt-4">
+          <p class="text-xs font-medium text-slate-500">ยอดขายทำได้จริง (ต.ค. 69)</p>
+          <h2 id="octActual" class="text-3xl font-extrabold text-slate-900 mt-1 tracking-tight">฿9,545,017</h2>
+          <p id="octTargetText" class="text-xs text-slate-500 mt-1">เป้าหมายที่ตั้งไว้: <span class="font-semibold text-slate-700">฿12,400,000</span></p>
+        </div>
+        <!-- Progress Bar -->
+        <div class="mt-4">
+          <div class="w-full bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
+            <div id="octBar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-500" style="width: 77.0%"></div>
+          </div>
+          <div class="flex justify-between text-xs text-slate-500 mt-2">
+            <span id="octDiff">ขาดเป้า: -฿2,854,983</span>
+            <span id="octDaily">เฉลี่ย ฿367,116/วัน</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: November 2569 -->
+      <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-700">
+            พฤศจิกายน 2569 (23 วันทำการ)
+          </span>
+          <span id="novBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700">
+            59.9% ของเป้า
+          </span>
+        </div>
+        <div class="mt-4">
+          <p class="text-xs font-medium text-slate-500">ยอดขายทำได้จริง (พ.ย. 69)</p>
+          <h2 id="novActual" class="text-3xl font-extrabold text-slate-900 mt-1 tracking-tight">฿7,403,109</h2>
+          <p id="novTargetText" class="text-xs text-slate-500 mt-1">เป้าหมายที่ตั้งไว้: <span class="font-semibold text-slate-700">฿12,350,000</span></p>
+        </div>
+        <!-- Progress Bar -->
+        <div class="mt-4">
+          <div class="w-full bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
+            <div id="novBar" class="bg-orange-500 h-2.5 rounded-full transition-all duration-500" style="width: 59.9%"></div>
+          </div>
+          <div class="flex justify-between text-xs text-slate-500 mt-2">
+            <span id="novDiff">ขาดเป้า: -฿4,946,891</span>
+            <span id="novDaily">เฉลี่ย ฿321,874/วัน</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Total Combined (Oct + Nov 2569) -->
+      <div class="rounded-2xl p-6 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white shadow-xl relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 text-blue-200">
+            รวม 2 เดือน (ต.ค. – พ.ย. 69)
+          </span>
+          <span id="totBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+            68.5% ของเป้ารวม
+          </span>
+        </div>
+        <div class="mt-4">
+          <p class="text-xs font-medium text-slate-300">ยอดขายสะสมรวม 2 เดือน</p>
+          <h2 id="totActual" class="text-3xl font-extrabold text-white mt-1 tracking-tight">฿16,948,126</h2>
+          <p id="totTargetText" class="text-xs text-slate-300 mt-1">เป้ารวม 2 เดือน: <span class="font-semibold text-white">฿24,750,000</span></p>
+        </div>
+        <div class="mt-4">
+          <div class="w-full bg-white/15 rounded-full h-2.5 overflow-hidden">
+            <div id="totBar" class="bg-emerald-400 h-2.5 rounded-full transition-all duration-500" style="width: 68.5%"></div>
+          </div>
+          <div class="flex justify-between text-xs text-slate-300 mt-2">
+            <span id="momCompare">พ.ย. เทียบ ต.ค.: -22.4%</span>
+            <span>รวม 49 วันทำการ</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Charts Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Bar Chart: Target vs Actual by Channel -->
+      <div class="glass-card rounded-2xl p-6 lg:col-span-7 flex flex-col justify-between">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">เปรียบเทียบเป้าหมาย vs ยอดขายจริง แยกรายช่องทาง</h3>
+            <p class="text-xs text-slate-500">หน่วย: ล้านบาท (เปรียบเทียบเดือนตุลาคม และ พฤศจิกายน 2569)</p>
+          </div>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="channelChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Doughnut / Share Chart & Key Insights -->
+      <div class="glass-card rounded-2xl p-6 lg:col-span-5 flex flex-col justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">สัดส่วนยอดขายรวม (ต.ค. – พ.ย. 2569)</h3>
+          <p class="text-xs text-slate-500">สัดส่วนรายได้แบ่งตามช่องทางการจำหน่าย</p>
+        </div>
+        <div class="relative h-52 w-full my-2 flex items-center justify-center">
+          <canvas id="shareChart"></canvas>
+        </div>
+        <div id="insightBox" class="bg-slate-100/90 rounded-xl p-3.5 text-xs text-slate-600 space-y-1.5 border border-slate-200/80">
+          <!-- Dynamic Insight Text -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Channel Breakdown Cards (Oct vs Nov Detail) -->
+    <section class="glass-card rounded-2xl p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">รายละเอียดผลประกอบการรายช่องทาง (ต.ค. 69 vs พ.ย. 69)</h3>
+          <p class="text-xs text-slate-500">แสดงเป้าหมาย ยอดขายจริง เปอร์เซ็นต์ความสำเร็จ และยอดเฉลี่ยต่อวันทำการ</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50/70">
+              <th class="py-3.5 px-4 rounded-tl-xl">ช่องทาง / สาขา</th>
+              <th class="py-3.5 px-4 text-right">เป้า ต.ค. 69</th>
+              <th class="py-3.5 px-4 text-right">ทำได้ ต.ค. 69</th>
+              <th class="py-3.5 px-4 text-center">% ต.ค.</th>
+              <th class="py-3.5 px-4 text-right">เป้า พ.ย. 69</th>
+              <th class="py-3.5 px-4 text-right">ทำได้ พ.ย. 69</th>
+              <th class="py-3.5 px-4 text-center">% พ.ย.</th>
+              <th class="py-3.5 px-4 text-right rounded-tr-xl">เปลี่ยนแปลง (MoM)</th>
+            </tr>
+          </thead>
+          <tbody id="breakdownTableBody" class="divide-y divide-slate-200/70 text-sm">
+            <!-- Populated by JS -->
+          </tbody>
+          <tfoot id="breakdownTableFoot" class="bg-slate-900 text-white font-bold text-sm">
+            <!-- Populated by JS -->
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="text-center text-xs text-slate-500 pt-2">
+      ข้อมูลอ้างอิงจากระบบรายงานยอดขายรายวัน PTS ประจำปี 2569 (ปิดยอดครบทั้งเดือนตุลาคม 26 วันทำการ และพฤศจิกายน 23 วันทำการ)
+    </footer>
+
+  </main>
+
+  <script>
+    // Data Source from PTS Sales Report 2569
+    const salesData = {
+      pts: {
+        title: "บริษัท พัฒนาสิน ไทยเทรดดิ้ง จำกัด",
+        subtitle: "รายงานสรุปผลการดำเนินงานและยอดขายเทียบเป้าหมาย ประจำเดือน ตุลาคม – พฤศจิกายน 2569 (หน้าร้านอุดร · ขายส่งอุดร)",
+        oct: {
+          days: 26,
+          target: 12400000,
+          actual: 9545017,
+          channels: [
+            { name: "หน้าร้านอุดร", color: "#2563eb", target: 600000, actual: 424340 },
+            { name: "ขายส่งอุดร", color: "#ea580c", target: 11800000, actual: 9120677 }
+          ]
+        },
+        nov: {
+          days: 23,
+          target: 12350000,
+          actual: 7403109,
+          channels: [
+            { name: "หน้าร้านอุดร", color: "#2563eb", target: 500000, actual: 313398 },
+            { name: "ขายส่งอุดร", color: "#ea580c", target: 11850000, actual: 7089711 }
+          ]
+        }
+      },
+      all: {
+        title: "บริษัท พัฒนาสิน ไทยเทรดดิ้ง จำกัด และ พัฒนาสิน (หนองคาย)",
+        subtitle: "รายงานสรุปยอดขายรวมทั้งเครือ ประจำเดือน ตุลาคม – พฤศจิกายน 2569 (หน้าร้านอุดร · ขายส่งอุดร · หนองคาย)",
+        oct: {
+          days: 26,
+          target: 13000000,
+          actual: 9971332,
+          channels: [
+            { name: "หน้าร้านอุดร", color: "#2563eb", target: 600000, actual: 424340 },
+            { name: "ขายส่งอุดร", color: "#ea580c", target: 11800000, actual: 9120677 },
+            { name: "สาขาหนองคาย", color: "#10b981", target: 600000, actual: 426315 }
+          ]
+        },
+        nov: {
+          days: 23,
+          target: 13000000,
+          actual: 7956429,
+          channels: [
+            { name: "หน้าร้านอุดร", color: "#2563eb", target: 500000, actual: 313398 },
+            { name: "ขายส่งอุดร", color: "#ea580c", target: 11850000, actual: 7089711 },
+            { name: "สาขาหนองคาย", color: "#10b981", target: 650000, actual: 553320 }
+          ]
+        }
+      }
+    };
+
+    let currentScope = 'pts';
+    let channelChartInstance = null;
+    let shareChartInstance = null;
+
+    const fmt = (num) => '฿' + Math.round(num).toLocaleString('th-TH');
+    const fmtPct = (val) => val.toFixed(1) + '%';
+
+    function getBadgeClass(pct) {
+      if (pct >= 100) return 'bg-emerald-100 text-emerald-800';
+      if (pct >= 80) return 'bg-amber-100 text-amber-800';
+      return 'bg-rose-100 text-rose-700';
+    }
+
+    function renderDashboard() {
+      const data = salesData[currentScope];
+      
+      // Header
+      document.getElementById('headerTitle').textContent = data.title;
+      document.getElementById('headerSub').textContent = data.subtitle;
+
+      // October KPI
+      const octPct = (data.oct.actual / data.oct.target) * 100;
+      const octDiff = data.oct.actual - data.oct.target;
+      document.getElementById('octActual').textContent = fmt(data.oct.actual);
+      document.getElementById('octTargetText').innerHTML = `เป้าหมายที่ตั้งไว้: <span class="font-semibold text-slate-700">${fmt(data.oct.target)}</span>`;
+      document.getElementById('octBadge').textContent = `${fmtPct(octPct)} ของเป้า`;
+      document.getElementById('octBadge').className = `text-xs font-bold px-2.5 py-1 rounded-lg ${getBadgeClass(octPct)}`;
+      document.getElementById('octBar').style.width = `${Math.min(octPct, 100)}%`;
+      document.getElementById('octDiff').textContent = `ผลต่าง: ${octDiff >= 0 ? '+' : ''}${fmt(octDiff)}`;
+      document.getElementById('octDaily').textContent = `เฉลี่ย ${fmt(data.oct.actual / data.oct.days)}/วัน`;
+
+      // November KPI
+      const novPct = (data.nov.actual / data.nov.target) * 100;
+      const novDiff = data.nov.actual - data.nov.target;
+      document.getElementById('novActual').textContent = fmt(data.nov.actual);
+      document.getElementById('novTargetText').innerHTML = `เป้าหมายที่ตั้งไว้: <span class="font-semibold text-slate-700">${fmt(data.nov.target)}</span>`;
+      document.getElementById('novBadge').textContent = `${fmtPct(novPct)} ของเป้า`;
+      document.getElementById('novBadge').className = `text-xs font-bold px-2.5 py-1 rounded-lg ${getBadgeClass(novPct)}`;
+      document.getElementById('novBar').style.width = `${Math.min(novPct, 100)}%`;
+      document.getElementById('novDiff').textContent = `ผลต่าง: ${novDiff >= 0 ? '+' : ''}${fmt(novDiff)}`;
+      document.getElementById('novDaily').textContent = `เฉลี่ย ${fmt(data.nov.actual / data.nov.days)}/วัน`;
+
+      // Combined KPI
+      const totActual = data.oct.actual + data.nov.actual;
+      const totTarget = data.oct.target + data.nov.target;
+      const totPct = (totActual / totTarget) * 100;
+      const momChange = ((data.nov.actual - data.oct.actual) / data.oct.actual) * 100;
+
+      document.getElementById('totActual').textContent = fmt(totActual);
+      document.getElementById('totTargetText').innerHTML = `เป้ารวม 2 เดือน: <span class="font-semibold text-white">${fmt(totTarget)}</span>`;
+      document.getElementById('totBadge').textContent = `${fmtPct(totPct)} ของเป้ารวม`;
+      document.getElementById('totBar').style.width = `${Math.min(totPct, 100)}%`;
+      document.getElementById('momCompare').textContent = `พ.ย. เทียบ ต.ค.: ${momChange >= 0 ? '+' : ''}${momChange.toFixed(1)}%`;
+
+      // Table Breakdown
+      const tbody = document.getElementById('breakdownTableBody');
+      tbody.innerHTML = '';
+
+      data.oct.channels.forEach((chOct, idx) => {
+        const chNov = data.nov.channels[idx];
+        const pctOct = (chOct.actual / chOct.target) * 100;
+        const pctNov = (chNov.actual / chNov.target) * 100;
+        const mom = ((chNov.actual - chOct.actual) / chOct.actual) * 100;
+        const momColor = mom >= 0 ? 'text-emerald-600' : 'text-rose-600';
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-white/60 transition-colors">
+            <td class="py-3.5 px-4 font-semibold text-slate-800 flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-sm inline-block" style="background:${chOct.color}"></span>
+              ${chOct.name}
+            </td>
+            <td class="py-3.5 px-4 text-right text-slate-600">${fmt(chOct.target)}</td>
+            <td class="py-3.5 px-4 text-right font-bold text-slate-900">${fmt(chOct.actual)}</td>
+            <td class="py-3.5 px-4 text-center">
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold ${getBadgeClass(pctOct)}">${fmtPct(pctOct)}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right text-slate-600">${fmt(chNov.target)}</td>
+            <td class="py-3.5 px-4 text-right font-bold text-slate-900">${fmt(chNov.actual)}</td>
+            <td class="py-3.5 px-4 text-center">
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold ${getBadgeClass(pctNov)}">${fmtPct(pctNov)}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right font-bold ${momColor}">
+              ${mom >= 0 ? '+' : ''}${mom.toFixed(1)}%
+            </td>
+          </tr>
+        `;
+      });
+
+      const tfoot = document.getElementById('breakdownTableFoot');
+      tfoot.innerHTML = `
+        <tr>
+          <td class="py-3.5 px-4 rounded-bl-xl">รวมทั้งหมด</td>
+          <td class="py-3.5 px-4 text-right text-slate-300">${fmt(data.oct.target)}</td>
+          <td class="py-3.5 px-4 text-right">${fmt(data.oct.actual)}</td>
+          <td class="py-3.5 px-4 text-center text-amber-300">${fmtPct(octPct)}</td>
+          <td class="py-3.5 px-4 text-right text-slate-300">${fmt(data.nov.target)}</td>
+          <td class="py-3.5 px-4 text-right">${fmt(data.nov.actual)}</td>
+          <td class="py-3.5 px-4 text-center text-rose-300">${fmtPct(novPct)}</td>
+          <td class="py-3.5 px-4 text-right rounded-br-xl ${momChange >= 0 ? 'text-emerald-300' : 'text-rose-300'}">
+            ${momChange >= 0 ? '+' : ''}${momChange.toFixed(1)}%
+          </td>
+        </tr>
+      `;
+
+      // Update Insights
+      const wholesaleShare = ((data.oct.channels[1].actual + data.nov.channels[1].actual) / totActual) * 100;
+      const insightBox = document.getElementById('insightBox');
+      insightBox.innerHTML = `
+        <div class="font-bold text-slate-800">📌 ข้อสังเกตสำคัญ (Key Takeaways):</div>
+        <div>• <b>ขายส่งอุดร</b> เป็นรายได้หลัก คิดเป็น <b>${wholesaleShare.toFixed(1)}%</b> ของยอดขายรวม 2 เดือน</div>
+        <div>• เดือน <b>พ.ย. 69</b> มีวันทำการน้อยกว่า ต.ค. 3 วัน (23 vs 26 วัน) และยอดขายรวมลดลง <b>${Math.abs(momChange).toFixed(1)}%</b></div>
+        ${currentScope === 'all' ? '<div>• <b>สาขาหนองคาย</b> เติบโตโดดเด่นในเดือน พ.ย. (+29.8% จาก ต.ค.) ทำได้ 85.1% ของเป้า</div>' : '<div>• เฉลี่ยต่อวันทำการของ PTS ลดลงจาก ฿367,116 (ต.ค.) เป็น ฿321,874 (พ.ย.)</div>'}
+      `;
+
+      updateCharts(data);
+    }
+
+    function updateCharts(data) {
+      // 1. Bar Chart (Target vs Actual)
+      const labels = [];
+      const targetValues = [];
+      const actualValues = [];
+
+      data.oct.channels.forEach((ch, idx) => {
+        const chNov = data.nov.channels[idx];
+        labels.push(`${ch.name} (ต.ค.)`, `${ch.name} (พ.ย.)`);
+        targetValues.push(+(ch.target / 1000000).toFixed(2), +(chNov.target / 1000000).toFixed(2));
+        actualValues.push(+(ch.actual / 1000000).toFixed(2), +(chNov.actual / 1000000).toFixed(2));
+      });
+
+      if (channelChartInstance) channelChartInstance.destroy();
+      const ctx1 = document.getElementById('channelChart').getContext('2d');
+      channelChartInstance = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'เป้าหมาย (ล้านบาท)',
+              data: targetValues,
+              backgroundColor: 'rgba(148, 163, 184, 0.35)',
+              borderColor: 'rgba(100, 116, 139, 0.8)',
+              borderWidth: 1,
+              borderRadius: 6
+            },
+            {
+              label: 'ยอดขายจริง (ล้านบาท)',
+              data: actualValues,
+              backgroundColor: [
+                '#2563eb', '#60a5fa',
+                '#ea580c', '#fb923c',
+                '#059669', '#34d399'
+              ].slice(0, labels.length),
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { font: { family: '"Noto Sans Thai"', size: 12 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ฿${ctx.raw.toFixed(2)} ล้านบาท`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: 'ล้านบาท', font: { family: '"Noto Sans Thai"', size: 11 } },
+              grid: { color: 'rgba(203, 213, 225, 0.4)' }
+            },
+            x: {
+              ticks: { font: { family: '"Noto Sans Thai"', size: 11 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+
+      // 2. Doughnut Chart (Channel Share over 2 months)
+      const shareLabels = data.oct.channels.map(c => c.name);
+      const shareValues = data.oct.channels.map((c, i) => c.actual + data.nov.channels[i].actual);
+      const shareColors = data.oct.channels.map(c => c.color);
+
+      if (shareChartInstance) shareChartInstance.destroy();
+      const ctx2 = document.getElementById('shareChart').getContext('2d');
+      shareChartInstance = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: shareLabels,
+          datasets: [{
+            data: shareValues,
+            backgroundColor: shareColors,
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '65%',
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: { font: { family: '"Noto Sans Thai"', size: 12 }, boxWidth: 12 }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                  const pct = ((ctx.raw / total) * 100).toFixed(1);
+                  return ` ${ctx.label}: ${fmt(ctx.raw)} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function switchScope(scope) {
+      currentScope = scope;
+      const btnPts = document.getElementById('btnPtsOnly');
+      const btnAll = document.getElementById('btnAllBranches');
+
+      if (scope === 'pts') {
+        btnPts.className = 'tab-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer';
+        btnAll.className = 'tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer';
+      } else {
+        btnAll.className = 'tab-active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer';
+        btnPts.className = 'tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer';
+      }
+      renderDashboard();
+    }
+
+    // Initial Render
+    renderDashboard();
+  </script>
+<a href="deliverydashboard.html" style="position: fixed; bottom: 20px; right: 20px; background-color: #0d6efd; color: white; padding: 10px 20px; text-decoration: none; border-radius: 30px; font-weight: bold; box-shadow: 2px 2px 5px rgba(0,0,0,0.3); z-index: 9999;">
+    หน้าถัดไป (Delivery) ➜
+
+</body>
+</html>

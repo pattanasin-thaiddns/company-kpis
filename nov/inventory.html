@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สรุปผลการดำเนินงานสินค้าคงคลัง - พฤศจิกายน 2569</title>
+    <!-- Load Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Load Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            900: '#134e4a',
+                        },
+                        danger: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                        },
+                        warning: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        success: {
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            padding: 1.5rem;
+            transition: transform 0.2s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        .danger-card {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            color: white;
+        }
+        
+        /* Custom scrollbar for tables */
+        .table-container::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+            border-radius: 4px;
+        }
+        .table-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 font-sans antialiased">
+
+    <div class="max-w-7xl mx-auto space-y-6">
+        
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center bg-white p-6 rounded-2xl shadow-sm mb-6 border border-slate-100">
+            <div>
+                <div class="flex items-center gap-3">
+                    <h1 class="text-2xl md:text-3xl font-bold text-slate-800 tracking-tight">Dashboard สินค้าคงคลัง</h1>
+                    <span class="bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-red-200"><i class="fas fa-exclamation-triangle mr-1"></i>เกินเป้าหมาย (+0.48 เดือน)</span>
+                </div>
+                <p class="text-slate-500 mt-1 text-sm md:text-base">บริษัท พัฒนาสิน ไทยเทรดดิ้ง จำกัด | ประจำปี 2026 (รายงาน ณ 3 ธ.ค. 2569)</p>
+            </div>
+            <div class="mt-4 md:mt-0 flex items-center bg-brand-50 px-4 py-2 rounded-full border border-brand-100">
+                <i class="fas fa-calendar-alt text-brand-600 mr-2"></i>
+                <span class="font-medium text-brand-900">สรุปผลประจำเดือน: <strong class="text-brand-600 text-lg">พฤศจิกายน 2569</strong></span>
+            </div>
+        </header>
+
+        <!-- Key Metrics Cards - Highlighting November -->
+        <h2 class="text-xl font-semibold text-slate-700 mb-4 flex items-center">
+            <i class="fas fa-chart-line text-brand-500 mr-2"></i> ภาพรวมเดือนพฤศจิกายน (November 2026)
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Sales Card -->
+            <div class="card border-l-4 border-amber-500">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm font-medium text-slate-500 uppercase tracking-wider">ยอดขาย (พฤศจิกายน)</p>
+                        <h3 class="text-2xl font-bold text-slate-800 mt-1">7,403,109.00 <span class="text-sm font-normal text-slate-500">บาท</span></h3>
+                    </div>
+                    <div class="p-3 bg-amber-100 rounded-full text-amber-600">
+                        <i class="fas fa-shopping-cart fa-lg"></i>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center text-sm">
+                    <span class="text-red-600 flex items-center font-bold">
+                        <i class="fas fa-arrow-down mr-1"></i> -22.4%
+                    </span>
+                    <span class="text-slate-400 ml-2">ลดลงจาก ต.ค. (9.55M)</span>
+                </div>
+            </div>
+
+            <!-- Inventory Value Card -->
+            <div class="card border-l-4 border-blue-500">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-sm font-medium text-slate-500 uppercase tracking-wider">มูลค่าสินค้าคงคลัง (พฤศจิกายน)</p>
+                        <h3 class="text-2xl font-bold text-slate-800 mt-1">13,920,165.00 <span class="text-sm font-normal text-slate-500">บาท</span></h3>
+                    </div>
+                    <div class="p-3 bg-blue-100 rounded-full text-blue-600">
+                        <i class="fas fa-boxes fa-lg"></i>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center text-sm">
+                    <span class="text-emerald-600 flex items-center font-medium">
+                        <i class="fas fa-arrow-down mr-1"></i> -3.8%
+                    </span>
+                    <span class="text-slate-400 ml-2">ลดลง 5.43 แสนบาท (เป้า &le; 10.36M)</span>
+                </div>
+            </div>
+
+            <!-- Critical KPI Card - Inventory to Sales Ratio -->
+            <div class="card danger-card shadow-lg relative overflow-hidden">
+                <!-- Decorative background icon -->
+                <i class="fas fa-chart-pie absolute -right-4 -bottom-4 text-9xl opacity-20 text-white"></i>
+                
+                <div class="relative z-10">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm font-medium text-red-100 uppercase tracking-wider">สินค้าคงคลังต่อยอดขาย (เดือน)</p>
+                            <div class="flex items-end gap-2 mt-1">
+                                <h3 class="text-4xl font-bold text-white">1.88</h3>
+                                <span class="text-red-100 mb-1">เดือน (เป้าหมาย &lt; 1.40)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-red-400/50">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-white font-medium flex items-center">
+                                <i class="fas fa-arrow-up mr-1"></i> เพิ่มจาก 1.52 (ต.ค.)
+                            </span>
+                            <span class="bg-white text-red-700 px-2 py-0.5 rounded-md font-bold text-xs">เกินเป้า 3.56 ล้านบาท</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Special Focus Section: Analysis of Nov Performance -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Cause Analysis Box -->
+            <div class="lg:col-span-2 card border-l-4 border-red-500 bg-red-50/10">
+                <h3 class="text-lg font-semibold text-slate-800 mb-3 flex items-center">
+                    <i class="fas fa-magnifying-glass-chart text-red-500 mr-2 text-xl"></i> วิเคราะห์สาเหตุหลัก: ทำไมอัตราส่วนพุ่งกลับไปที่ 1.88 เดือน?
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    สาเหตุหลักเกิดจาก <strong>ยอดขายลดลงถึง 22.4%</strong> (จาก 9.55M เหลือ 7.40M) ขณะที่มูลค่าสินค้าคงคลังลดลงเพียง <strong>3.8%</strong> (ยังคงทรงตัวสูงที่ ~13.92M) ประกอบกับช่วงปลายเดือน (23-30 พ.ย.) ยังมียอดสั่งซื้อสินค้ากลุ่ม <strong>"ท่อ/พีวีซี"</strong> เข้ามาอีก 1.18 ล้านบาท (87.3% ของยอดซื้อช่วงปลายเดือน)
+                </p>
+
+                <!-- Comparative Simulation Table -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">ตารางจำลองผลกระทบจากการสั่งซื้อช่วงปลายเดือน (23-30 พ.ย.)</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-100 text-xs text-slate-600">
+                                <tr>
+                                    <th class="p-2">กรณีการคำนวณ</th>
+                                    <th class="p-2 text-right">มูลค่าคงคลัง (บาท)</th>
+                                    <th class="p-2 text-right">คงคลัง/ยอดขาย</th>
+                                    <th class="p-2 text-center">สถานะเทียบเป้าหมาย (1.40)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr class="bg-red-50/50">
+                                    <td class="p-2 font-medium text-slate-800">1. ตัวเลขจริงประจำเดือน พ.ย.</td>
+                                    <td class="p-2 text-right font-semibold">13,920,165.00</td>
+                                    <td class="p-2 text-right font-bold text-red-600">1.88 เดือน</td>
+                                    <td class="p-2 text-center"><span class="text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded font-medium">เกินเป้า 0.48 เดือน (3.56M)</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2 text-slate-700">2. หากหักยอดซื้อกลุ่มท่อ/PVC (1.18M ก่อน VAT)</td>
+                                    <td class="p-2 text-right">12,736,280.93</td>
+                                    <td class="p-2 text-right font-bold text-amber-600">1.72 เดือน</td>
+                                    <td class="p-2 text-center"><span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-medium">ยังเกินเป้า 0.32 เดือน</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2 text-slate-700">3. หากหักยอดซื้อปลายเดือนทั้งหมด (1.36M ก่อน VAT)</td>
+                                    <td class="p-2 text-right">12,564,756.70</td>
+                                    <td class="p-2 text-right font-bold text-amber-600">1.70 เดือน</td>
+                                    <td class="p-2 text-center"><span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-medium">ยังเกินเป้า 0.30 เดือน</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2 italic">* สะท้อนว่าแม้ไม่มียอดซื้อปลายเดือน อัตราส่วนก็ยังอยู่ที่ 1.70 เดือน ปัญหาหลักจึงอยู่ที่ฐานสต็อกเดิมที่สูงเกินระดับยอดขายปัจจุบัน</p>
+                </div>
+            </div>
+
+            <!-- Inbound Breakdown Card -->
+            <div class="card flex flex-col justify-between">
+                <div>
+                    <h3 class="text-base font-semibold text-slate-800 mb-3 flex items-center">
+                        <i class="fas fa-truck-loading text-blue-500 mr-2"></i> ยอดซื้อ 23-30 พ.ย. (38 ใบซื้อ)
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">ยอดซื้อรวม 1,355,408.30 บาท (ก่อน VAT) คิดเป็น 9.7% ของมูลค่าคงคลังสิ้นเดือน</p>
+                    
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span class="text-slate-700">กลุ่มท่อ / พีวีซี (13 ใบซื้อ)</span>
+                                <span class="text-blue-600 font-bold">87.3% (1.18M)</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 87.3%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span class="text-slate-700">เจ้าหนี้อื่น ๆ (25 ใบซื้อ)</span>
+                                <span class="text-slate-500 font-bold">12.7% (0.17M)</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2">
+                                <div class="bg-slate-400 h-2 rounded-full" style="width: 12.7%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+                    <p><i class="fas fa-building text-blue-500 mr-1"></i> <strong>บอร์นไพพ์</strong> สูงสุด 835,971 บาท (61.7% ของยอดซื้อ)</p>
+                    <p><i class="fas fa-box text-blue-500 mr-1"></i> <strong>ผลิตภัณฑ์พลาสติก (2012)</strong> 181,779 บาท (13.4%)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Chart 1: Ratio vs Target -->
+            <div class="card">
+                <h3 class="text-lg font-semibold text-slate-800 mb-4 text-center">สัดส่วนสินค้าคงคลังต่อยอดขาย เทียบกับเป้าหมาย (ม.ค. - พ.ย. 2026)</h3>
+                <div class="relative h-64 md:h-80 w-full">
+                    <canvas id="ratioChart"></canvas>
+                </div>
+                <div class="mt-4 text-xs text-slate-600 text-center bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                    <i class="fas fa-exclamation-circle text-red-500 mr-1"></i> ผ่านเป้าหมายเพียง 3 จาก 11 เดือน (ม.ค.-มี.ค.) และปรับตัวสูงขึ้นอีกครั้งใน พ.ย. (1.88)
+                </div>
+            </div>
+
+            <!-- Chart 2: Sales vs Inventory Trend -->
+            <div class="card">
+                <h3 class="text-lg font-semibold text-slate-800 mb-4 text-center">แนวโน้มยอดขาย และ มูลค่าสินค้าคงคลัง</h3>
+                <div class="relative h-64 md:h-80 w-full">
+                    <canvas id="trendChart"></canvas>
+                </div>
+                <div class="mt-4 text-xs text-slate-600 text-center bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                    <i class="fas fa-chart-line text-amber-500 mr-1"></i> มูลค่าคงคลังนิ่งอยู่ที่ 13.3–15.1M ทั้งปี อัตราส่วนจึงแปรผันตามยอดขายเป็นหลัก
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis & Recommendations -->
+        <div class="card border-l-4 border-brand-500 mb-8 bg-brand-50/20">
+            <h3 class="text-lg font-semibold text-slate-800 mb-3 flex items-center">
+                <i class="fas fa-lightbulb text-brand-600 mr-2 text-xl"></i> ข้อสังเกตและแนวทางบริหารจัดการเร่งด่วน (เดือนธันวาคม)
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                    <h4 class="font-semibold text-slate-800 mb-2 flex items-center text-red-700">
+                        <i class="fas fa-fire-extinguisher mr-2"></i> 1. เร่งระบายสต็อก 3.56M
+                    </h4>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        ที่ยอดขาย 7.4M คงคลังต้องไม่เกิน 10.36M จึงต้องลดสต็อกลงอีก ~3.56 ล้านบาท แนะนำคัดแยกสินค้าเคลื่อนไหวช้า (Slow-moving) เพื่อจัดโปรโมชั่นระบายออก
+                    </p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                    <h4 class="font-semibold text-slate-800 mb-2 flex items-center text-amber-700">
+                        <i class="fas fa-hand-paper mr-2"></i> 2. ชะลอการซื้อกลุ่มท่อ
+                    </h4>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        ปลาย พ.ย. ยังมียอดซื้อกลุ่มท่อ/พีวีซีสูงถึง 87.3% ควรทบทวนกับฝ่ายจัดซื้อว่าเป็นการซื้อตามโควตาต่อเนื่องหรือไม่ และชะลอการสั่งเพิ่มหากยอดขายยังไม่ฟื้น
+                    </p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                    <h4 class="font-semibold text-slate-800 mb-2 flex items-center text-blue-700">
+                        <i class="fas fa-search-dollar mr-2"></i> 3. วิเคราะห์ยอดขายตก -22.4%
+                    </h4>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        ตรวจสอบสาเหตุที่ยอดขายลดลงจาก ต.ค. (9.55M เหลือ 7.40M) ว่าเป็นผลจากปัจจัยตามฤดูกาล หรือผลกระทบจากการปรับราคาขายสินค้ากลุ่มท่อ
+                    </p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                    <h4 class="font-semibold text-slate-800 mb-2 flex items-center text-slate-700">
+                        <i class="fas fa-file-invoice mr-2"></i> 4. ตรวจสอบยอดปิดบัญชี
+                    </h4>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        ยืนยันยอดคงคลังสิ้นเดือน (13,920,165 บาท เป็นเลขกลมไม่มีทศนิยม) และตรวจสอบใบซื้อ <strong>PU26110097</strong> (กิจไพศาลฮาร์ดแวร์) ที่ไม่มียอดก่อนภาษีและ VAT
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Table (Interactive) -->
+        <div class="card overflow-hidden">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-slate-800 flex items-center">
+                    <i class="fas fa-table text-brand-500 mr-2"></i> ตารางเปรียบเทียบข้อมูลรายเดือน (Jan - Nov 2026)
+                </h3>
+                <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded border border-slate-200">เป้าหมาย: &lt; 1.40 เดือน</span>
+            </div>
+            
+            <div class="table-container overflow-x-auto pb-4">
+                <table class="w-full text-sm text-left whitespace-nowrap min-w-[1020px]">
+                    <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                        <tr>
+                            <th scope="col" class="px-4 py-3 rounded-tl-lg font-semibold border-b-2 border-slate-200">รายการ</th>
+                            <th scope="col" class="px-3 py-3 font-semibold border-b-2 border-slate-200 text-right">Jan</th>
+                            <th scope="col" class="px-3 py-3 font-semibold border-b-2 border-slate-200 text-right">Feb</th>
+                            <th scope="col" class="px-3 py-3 font-semibold border-b-2 border-slate-200 text-right">Mar</th>
+                            <th scope="col" class="px-3 py-3 font-semibold border-b-2 border-slate-200 text-right">Apr</th>
+                            <th scope="col" class="px-3 py-3 font-semibold border-b-2 border-slate-200 text-right">May</th>
+                            <th scope="col" class="px-3 py-3 font-semibold border-b-2 border-slate-200 text-right">Jun</th>
+                            <th scope="col" class="px-3 py-3 font-semibold border-b-2 border-slate-200 text-right">Jul</th>
+                            <th scope="col" class="px-3 py-3 font-semibold border-b-2 border-slate-200 text-right">Aug</th>
+                            <th scope="col" class="px-3 py-3 font-semibold border-b-2 border-slate-200 text-right">Sep</th>
+                            <th scope="col" class="px-3 py-3 font-semibold border-b-2 border-slate-200 text-right">Oct</th>
+                            <th scope="col" class="px-3 py-3 font-bold border-b-2 border-red-500 bg-red-50 text-red-700 text-right">Nov</th>
+                            <th scope="col" class="px-4 py-3 rounded-tr-lg font-bold border-b-2 border-slate-300 bg-slate-200 text-right">YTD สรุป (ม.ค.-พ.ย.)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Sales Row -->
+                        <tr class="bg-white border-b hover:bg-slate-50">
+                            <td class="px-4 py-3 font-medium text-slate-900 border-r border-slate-100">ยอดขาย (บาท)</td>
+                            <td class="px-3 py-3 text-right text-emerald-600">11,910,844</td>
+                            <td class="px-3 py-3 text-right text-emerald-600">9,151,801</td>
+                            <td class="px-3 py-3 text-right text-emerald-600">13,060,472</td>
+                            <td class="px-3 py-3 text-right text-emerald-600">9,984,669</td>
+                            <td class="px-3 py-3 text-right text-emerald-600">9,927,972</td>
+                            <td class="px-3 py-3 text-right text-emerald-600">7,611,283</td>
+                            <td class="px-3 py-3 text-right text-emerald-600">6,533,230</td>
+                            <td class="px-3 py-3 text-right text-emerald-600">5,405,234</td>
+                            <td class="px-3 py-3 text-right text-emerald-600">5,366,943</td>
+                            <td class="px-3 py-3 text-right text-emerald-600">9,545,017</td>
+                            <td class="px-3 py-3 text-right text-amber-700 font-bold bg-amber-50 border-x border-amber-100">7,403,109</td>
+                            <td class="px-4 py-3 text-right font-bold bg-slate-100">95,900,573</td>
+                        </tr>
+                        <!-- Inventory Row -->
+                        <tr class="bg-white border-b hover:bg-slate-50">
+                            <td class="px-4 py-3 font-medium text-slate-900 border-r border-slate-100">สินค้าคงคลัง (บาท)</td>
+                            <td class="px-3 py-3 text-right text-slate-700">13,796,186</td>
+                            <td class="px-3 py-3 text-right text-slate-700">12,438,918</td>
+                            <td class="px-3 py-3 text-right text-slate-700">15,103,255</td>
+                            <td class="px-3 py-3 text-right text-slate-700">14,092,964</td>
+                            <td class="px-3 py-3 text-right text-slate-700">13,911,610</td>
+                            <td class="px-3 py-3 text-right text-slate-700">13,318,931</td>
+                            <td class="px-3 py-3 text-right text-slate-700">14,087,015</td>
+                            <td class="px-3 py-3 text-right text-slate-700">13,628,771</td>
+                            <td class="px-3 py-3 text-right text-slate-700">14,035,615</td>
+                            <td class="px-3 py-3 text-right text-slate-700">14,463,394</td>
+                            <td class="px-3 py-3 text-right text-slate-900 font-bold bg-slate-50 border-x border-slate-200">13,920,165</td>
+                            <td class="px-4 py-3 text-right font-bold bg-slate-100">152,796,826</td>
+                        </tr>
+                        <!-- Ratio Row -->
+                        <tr class="bg-slate-50 font-semibold border-b-2 border-slate-200">
+                            <td class="px-4 py-3 text-slate-900 border-r border-slate-200 flex items-center">
+                                คงคลัง/ยอดขาย (เดือน)
+                                <span class="ml-2 text-xs bg-brand-100 text-brand-700 px-1 rounded border border-brand-200">เป้า &lt; 1.40</span>
+                            </td>
+                            <td class="px-3 py-3 text-right text-emerald-600 font-bold">1.16</td>
+                            <td class="px-3 py-3 text-right text-emerald-600 font-bold">1.36</td>
+                            <td class="px-3 py-3 text-right text-emerald-600 font-bold">1.16</td>
+                            <td class="px-3 py-3 text-right text-amber-600">1.41</td>
+                            <td class="px-3 py-3 text-right text-amber-600">1.40</td>
+                            <td class="px-3 py-3 text-right text-red-500">1.75</td>
+                            <td class="px-3 py-3 text-right text-red-600">2.16</td>
+                            <td class="px-3 py-3 text-right text-red-600">2.52</td>
+                            <td class="px-3 py-3 text-right text-red-600">2.62</td>
+                            <td class="px-3 py-3 text-right text-amber-600">1.52</td>
+                            <td class="px-3 py-3 text-right text-white font-bold bg-red-600 shadow-inner">1.88</td>
+                            <td class="px-4 py-3 text-right font-bold bg-slate-200 text-slate-800">1.59</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">* ตัวเลขแสดงการปัดเศษในตารางเพื่อให้ดูง่าย | สรุปถ่วงน้ำหนัก YTD ทั้ง 11 เดือนอยู่ที่ 1.59 เดือน</p>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="text-center text-slate-400 text-sm mt-8 pb-4">
+            <p>รายงานสินค้าคงคลังต่อยอดขาย บริษัท พัฒนาสิน ไทยเทรดดิ้ง จำกัด | จัดทำเมื่อ 3 ธันวาคม 2569</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Data from the November 2026 PDF
+        const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+        
+        // Data points (Jan - Nov)
+        const salesData = [11910843.86, 9151800.50, 13060472.26, 9984669.00, 9927971.84, 7611282.51, 6533230.32, 5405234.00, 5366942.84, 9545017.00, 7403109.00];
+        const inventoryData = [13796185.96, 12438918.28, 15103255.31, 14092964.01, 13911609.90, 13318931.14, 14087015.44, 13628771.42, 14035615.37, 14463394.35, 13920165.00];
+        const ratioData = [1.16, 1.36, 1.16, 1.41, 1.40, 1.75, 2.16, 2.52, 2.62, 1.52, 1.88];
+        
+        // Target line
+        const targetLine = Array(11).fill(1.40);
+
+        // Chart configuration for common settings
+        Chart.defaults.font.family = "'Kanit', sans-serif";
+        Chart.defaults.color = '#64748b';
+        
+        // Formatter for millions
+        const formatMillions = (value) => (value / 1000000).toFixed(1) + 'M';
+
+        // 1. Ratio Chart (Line & Bar combined)
+        const ctxRatio = document.getElementById('ratioChart').getContext('2d');
+        
+        // Determine colors based on target
+        const barColors = ratioData.map((val, idx) => {
+            if (idx === 10) return 'rgba(220, 38, 38, 0.95)'; // Highlight Nov with deep red
+            if (val <= 1.40) return 'rgba(16, 185, 129, 0.7)'; // Green
+            return 'rgba(239, 68, 68, 0.5)'; // Lighter Red
+        });
+        const borderColors = ratioData.map((val, idx) => {
+            if (idx === 10) return 'rgb(153, 27, 27)';
+            if (val <= 1.40) return 'rgb(5, 150, 105)';
+            return 'rgb(220, 38, 38)';
+        });
+
+        new Chart(ctxRatio, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        type: 'line',
+                        label: 'เป้าหมาย (< 1.40 เดือน)',
+                        data: targetLine,
+                        borderColor: '#059669', // Emerald line
+                        borderWidth: 2,
+                        borderDash: [4, 4],
+                        pointRadius: 0,
+                        fill: false,
+                        tension: 0
+                    },
+                    {
+                        type: 'bar',
+                        label: 'สินค้าคงคลังต่อยอดขาย (เดือน)',
+                        data: ratioData,
+                        backgroundColor: barColors,
+                        borderColor: borderColors,
+                        borderWidth: 1,
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            usePointStyle: true,
+                            boxWidth: 8
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                if(context.datasetIndex === 1) {
+                                    let diff = (context.raw - 1.40).toFixed(2);
+                                    let status = context.raw <= 1.4 ? '(ผ่านเกณฑ์)' : `(เกินเป้า ${diff} เดือน)`;
+                                    return `สัดส่วน: ${context.raw} เดือน ${status}`;
+                                }
+                                return `เป้าหมาย: ${context.raw} เดือน`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        suggestedMax: 3.0,
+                        grid: {
+                            color: '#f1f5f9'
+                        },
+                        title: {
+                            display: true,
+                            text: 'อัตราส่วน (เดือน)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                animation: {
+                    duration: 1200,
+                    easing: 'easeOutQuart'
+                }
+            }
+        });
+
+        // 2. Trend Chart (Sales vs Inventory)
+        const ctxTrend = document.getElementById('trendChart').getContext('2d');
+        
+        new Chart(ctxTrend, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'ยอดขาย',
+                        data: salesData,
+                        borderColor: '#10b981', // Emerald green
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#10b981',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#10b981',
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.2,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'สินค้าคงคลัง',
+                        data: inventoryData,
+                        borderColor: '#3b82f6', // Blue
+                        backgroundColor: 'transparent',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#3b82f6',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#3b82f6',
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        borderDash: [5, 3],
+                        fill: false,
+                        tension: 0.2,
+                        yAxisID: 'y'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            usePointStyle: true,
+                            boxWidth: 8
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += new Intl.NumberFormat('th-TH', { style: 'currency', currency: 'THB' }).format(context.parsed.y);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        beginAtZero: true,
+                        suggestedMax: 16000000,
+                        grid: {
+                            color: '#f1f5f9'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return formatMillions(value);
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'มูลค่า (บาท)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                animation: {
+                    duration: 1200,
+                    easing: 'easeOutQuart'
+                }
+            }
+        });
+    </script>
+<a href="deliveryFerformance.html" style="position: fixed; bottom: 20px; right: 20px; background-color: #0d6efd; color: white; padding: 10px 20px; text-decoration: none; border-radius: 30px; font-weight: bold; box-shadow: 2px 2px 5px rgba(0,0,0,0.3); z-index: 9999;">
+    หน้าถัดไป (Delivery Perf.) ➜
+</body>
+</html>

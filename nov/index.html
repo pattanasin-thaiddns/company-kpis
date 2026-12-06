@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTS Dashboard ติดตามผลการดำเนินงาน | พฤศจิกายน 2569</title>
+<!-- Tailwind CSS for modern styling and layout utilities -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts: Sarabun & Plus Jakarta Sans for a vibrant modern look -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- FontAwesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Chart.js for data visualization -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Sarabun', 'Plus Jakarta Sans', 'sans-serif'],
+          display: ['Plus Jakarta Sans', 'Sarabun', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            50: '#eef2ff',
+            100: '#e0e7ff',
+            500: '#6366f1',
+            600: '#4f46e5',
+            700: '#4338ca',
+            900: '#312e81',
+          }
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  body {
+    font-family: 'Sarabun', sans-serif;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Sarabun', sans-serif;
+  }
+  /* Custom scrollbar for horizontal table scrolling */
+  .custom-scrollbar::-webkit-scrollbar {
+    height: 8px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 8px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 8px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+  
+  @media print {
+    .no-print { display: none !important; }
+    body { background: white !important; color: black !important; }
+    .print-shadow { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+  }
+</style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-indigo-50/30 to-sky-50/40 text-slate-800 min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Header Banner with Vibrant Gradients -->
+  <header class="relative overflow-hidden bg-gradient-to-r from-indigo-900 via-purple-900 to-slate-900 text-white shadow-xl">
+    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#6366f1_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10">
+      <!-- Top Navigation Bar inside Header -->
+      <div class="flex flex-wrap justify-between items-center gap-4 pb-6 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="bg-gradient-to-tr from-amber-400 to-orange-500 text-slate-950 font-display font-extrabold px-3 py-1.5 rounded-xl shadow-lg shadow-orange-500/20 text-sm tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-chart-line"></i> PTS
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-wider text-indigo-200 font-semibold block">บริษัท พัฒนาสิน ไทยเทรดดิ้ง จำกัด</span>
+            <span class="text-sm font-medium text-white/90">Project Tracking System</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 no-print">
+          <a href="../index.html" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-4 py-2 rounded-xl transition backdrop-blur-md border border-white/10 shadow-sm">
+            <i class="fa-solid fa-arrow-left text-xs"></i> กลับสู่หน้าหลัก
+          </a>
+          <button onclick="window.print()" class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white text-sm font-bold px-4 py-2 rounded-xl transition shadow-lg shadow-rose-500/25">
+            <i class="fa-solid fa-print"></i> พิมพ์ / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Title & Period -->
+      <div class="pt-8 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 text-xs font-bold tracking-widest uppercase border border-pink-500/30 mb-3">
+            <i class="fa-regular fa-calendar-days"></i> PROJECT TRACKING 2026
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold tracking-tight text-white">
+            รายงานติดตามผลการดำเนินงาน
+          </h1>
+        </div>
+        <div class="flex items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 px-5 py-3 rounded-2xl shadow-xl">
+          <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-900 flex items-center justify-center font-bold text-lg shadow-inner">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div>
+            <span class="text-xs text-indigo-200 block font-medium">ประจำเดือนรายงาน</span>
+            <span class="text-lg font-display font-bold text-white">พฤศจิกายน 2569</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Overview Metric Cards -->
+    <section aria-label="สรุปผลเดือนพฤศจิกายน" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Card 1: Total KPIs -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-1.5 h-full bg-indigo-500"></div>
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="text-slate-500 text-sm font-medium">ตัวชี้วัดทั้งหมด</span>
+            <strong class="block text-3xl font-display font-extrabold text-slate-900 mt-1">8 <span class="text-lg font-normal text-slate-500">KPI</span></strong>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">
+            <i class="fa-solid fa-chart-pie"></i>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+          <i class="fa-solid fa-database text-indigo-500"></i> จากชีต Project Tracking
+        </div>
+      </div>
+
+      <!-- Card 2: Passed KPIs -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500"></div>
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="text-slate-500 text-sm font-medium">ผ่านเป้าหมาย</span>
+            <strong class="block text-3xl font-display font-extrabold text-emerald-600 mt-1">3 <span class="text-lg font-normal text-slate-500">หัวข้อ</span></strong>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-emerald-600 font-semibold">
+          <i class="fa-solid fa-arrow-trend-up"></i> 37.5% ของเป้าหมายทั้งหมด
+        </div>
+      </div>
+
+      <!-- Card 3: Failed KPIs -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-1.5 h-full bg-rose-500"></div>
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="text-slate-500 text-sm font-medium">ไม่ผ่านเป้าหมาย</span>
+            <strong class="block text-3xl font-display font-extrabold text-rose-600 mt-1">5 <span class="text-lg font-normal text-slate-500">หัวข้อ</span></strong>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-rose-600 font-semibold">
+          <i class="fa-solid fa-circle-exclamation"></i> ต้องเร่งปรับปรุงแก้ไขด่วน
+        </div>
+      </div>
+
+      <!-- Card 4: Sales Performance -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-1.5 h-full bg-amber-500"></div>
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="text-slate-500 text-sm font-medium">ยอดขาย พ.ย.</span>
+            <strong class="block text-2xl font-display font-extrabold text-slate-900 mt-1">8.27 <span class="text-sm font-normal text-slate-500">ล้านบาท</span></strong>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl group-hover:scale-110 transition duration-300">
+            <i class="fa-solid fa-coins"></i>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-slate-600 font-medium">
+          <span class="text-rose-600 font-bold">63.6%</span> ของเป้า 13.00 ล้านบาท
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Navigation Bar -->
+    <nav aria-label="เมนูรายงาน" class="bg-white/80 backdrop-blur-md p-3 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4 sticky top-4 z-30 no-print">
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="#kpis" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 transition flex items-center gap-2">
+          <i class="fa-solid fa-th-large text-indigo-500"></i> ภาพรวม 8 KPI
+        </a>
+        <a href="#charts-section" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 transition flex items-center gap-2">
+          <i class="fa-solid fa-chart-bar text-indigo-500"></i> กราฟวิเคราะห์
+        </a>
+        <a href="#detail" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 transition flex items-center gap-2">
+          <i class="fa-solid fa-table text-indigo-500"></i> ตารางเทียบเป้าหมาย
+        </a>
+        <a href="#trend" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 transition flex items-center gap-2">
+          <i class="fa-solid fa-timeline text-indigo-500"></i> แนวโน้มรายเดือน
+        </a>
+      </div>
+      <div>
+        <button onclick="window.print()" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white text-sm font-bold px-4 py-2 rounded-xl transition shadow-sm">
+          <i class="fa-solid fa-print"></i> พิมพ์รายงาน
+        </button>
+      </div>
+    </nav>
+
+    <!-- Section: KPI Cards Grid -->
+    <section id="kpis" class="space-y-4 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-2xl font-display font-extrabold text-slate-900 flex items-center gap-2.5">
+            <span class="w-3 h-8 bg-indigo-600 rounded-full inline-block"></span>
+            ผล KPI เดือนพฤศจิกายน 2569
+          </h2>
+          <p class="text-slate-500 text-sm mt-0.5">เปรียบเทียบผลจริงกับเป้าหมายและผลเดือนตุลาคม</p>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        
+        <!-- KPI 01 -->
+        <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition border-t-4 border-t-rose-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400 bg-slate-100 px-2.5 py-1 rounded-lg">KPI 01</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-100">
+                <i class="fa-solid fa-xmark"></i> ไม่ผ่าน
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-slate-900 text-lg mb-4">ยอดขาย</h3>
+            <div class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-100 text-sm">
+              <div class="flex justify-between items-center text-slate-600">
+                <span class="text-xs font-medium">เกณฑ์ พ.ย.</span>
+                <span class="font-bold text-slate-900">&gt; 13.00 ลบ.</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-600 pt-2 border-t border-slate-200/60">
+                <span class="text-xs font-medium">ผลจริง พ.ย.</span>
+                <span class="font-bold text-rose-600">8.27 ลบ.</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+            <span>เทียบ ต.ค.</span>
+            <span class="font-bold text-rose-600">-1,703,952.89 บาท</span>
+          </div>
+        </article>
+
+        <!-- KPI 02 -->
+        <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition border-t-4 border-t-emerald-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400 bg-slate-100 px-2.5 py-1 rounded-lg">KPI 02</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-100">
+                <i class="fa-solid fa-check"></i> ผ่าน
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-slate-900 text-lg mb-4">ข้อผิดพลาดจากการจัดส่ง</h3>
+            <div class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-100 text-sm">
+              <div class="flex justify-between items-center text-slate-600">
+                <span class="text-xs font-medium">เกณฑ์ พ.ย.</span>
+                <span class="font-bold text-slate-900">&lt; 1.50%</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-600 pt-2 border-t border-slate-200/60">
+                <span class="text-xs font-medium">ผลจริง พ.ย.</span>
+                <span class="font-bold text-emerald-600">0.98%</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+            <span>เทียบ ต.ค.</span>
+            <span class="font-bold text-emerald-600">-1.09 จุดเปอร์เซ็นต์</span>
+          </div>
+        </article>
+
+        <!-- KPI 03 -->
+        <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition border-t-4 border-t-rose-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400 bg-slate-100 px-2.5 py-1 rounded-lg">KPI 03</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-100">
+                <i class="fa-solid fa-xmark"></i> ไม่ผ่าน
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-slate-900 text-lg mb-4">กำไรสุทธิก่อนหักภาษี</h3>
+            <div class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-100 text-sm">
+              <div class="flex justify-between items-center text-slate-600">
+                <span class="text-xs font-medium">เกณฑ์ พ.ย.</span>
+                <span class="font-bold text-slate-900">&gt; 1.00%</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-600 pt-2 border-t border-slate-200/60">
+                <span class="text-xs font-medium">ผลจริง พ.ย.</span>
+                <span class="font-bold text-rose-600">-6.02%</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+            <span>เทียบ ต.ค.</span>
+            <span class="font-bold text-rose-600">-1.55 จุดเปอร์เซ็นต์</span>
+          </div>
+        </article>
+
+        <!-- KPI 04 -->
+        <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition border-t-4 border-t-rose-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400 bg-slate-100 px-2.5 py-1 rounded-lg">KPI 04</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-100">
+                <i class="fa-solid fa-xmark"></i> ไม่ผ่าน
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-slate-900 text-lg mb-4">สินค้าคงคลังต่อยอดขาย</h3>
+            <div class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-100 text-sm">
+              <div class="flex justify-between items-center text-slate-600">
+                <span class="text-xs font-medium">เกณฑ์ พ.ย.</span>
+                <span class="font-bold text-slate-900">&lt; 1.40 เดือน</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-600 pt-2 border-t border-slate-200/60">
+                <span class="text-xs font-medium">ผลจริง พ.ย.</span>
+                <span class="font-bold text-rose-600">1.88 เดือน</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+            <span>เทียบ ต.ค.</span>
+            <span class="font-bold text-rose-600">+0.36 เดือน</span>
+          </div>
+        </article>
+
+        <!-- KPI 05 -->
+        <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition border-t-4 border-t-rose-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400 bg-slate-100 px-2.5 py-1 rounded-lg">KPI 05</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-100">
+                <i class="fa-solid fa-xmark"></i> ไม่ผ่าน
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-slate-900 text-lg mb-4">ส่งมอบลูกค้าภายใน 3 วัน</h3>
+            <div class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-100 text-sm">
+              <div class="flex justify-between items-center text-slate-600">
+                <span class="text-xs font-medium">เกณฑ์ พ.ย.</span>
+                <span class="font-bold text-slate-900">&gt; 95.00%</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-600 pt-2 border-t border-slate-200/60">
+                <span class="text-xs font-medium">ผลจริง พ.ย.</span>
+                <span class="font-bold text-rose-600">84.84%</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+            <span>เทียบ ต.ค.</span>
+            <span class="font-bold text-emerald-600">+8.81 จุดเปอร์เซ็นต์</span>
+          </div>
+        </article>
+
+        <!-- KPI 06 -->
+        <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition border-t-4 border-t-emerald-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400 bg-slate-100 px-2.5 py-1 rounded-lg">KPI 06</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-100">
+                <i class="fa-solid fa-check"></i> ผ่าน
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-slate-900 text-lg mb-4">อุบัติเหตุถึงขั้นหยุดงาน</h3>
+            <div class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-100 text-sm">
+              <div class="flex justify-between items-center text-slate-600">
+                <span class="text-xs font-medium">เกณฑ์ พ.ย.</span>
+                <span class="font-bold text-slate-900">= 0 ครั้ง</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-600 pt-2 border-t border-slate-200/60">
+                <span class="text-xs font-medium">ผลจริง พ.ย.</span>
+                <span class="font-bold text-emerald-600">0 ครั้ง</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+            <span>เทียบ ต.ค.</span>
+            <span class="font-bold text-slate-600">0 ครั้ง</span>
+          </div>
+        </article>
+
+        <!-- KPI 07 -->
+        <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition border-t-4 border-t-emerald-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400 bg-slate-100 px-2.5 py-1 rounded-lg">KPI 07</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-100">
+                <i class="fa-solid fa-check"></i> ผ่าน
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-slate-900 text-lg mb-4">อัตราการมาทำงาน</h3>
+            <div class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-100 text-sm">
+              <div class="flex justify-between items-center text-slate-600">
+                <span class="text-xs font-medium">เกณฑ์ พ.ย.</span>
+                <span class="font-bold text-slate-900">&gt; 98.00%</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-600 pt-2 border-t border-slate-200/60">
+                <span class="text-xs font-medium">ผลจริง พ.ย.</span>
+                <span class="font-bold text-emerald-600">98.20%</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+            <span>เทียบ ต.ค.</span>
+            <span class="font-bold text-rose-600">-0.75 จุดเปอร์เซ็นต์</span>
+          </div>
+        </article>
+
+        <!-- KPI 08 -->
+        <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition border-t-4 border-t-rose-500">
+          <div>
+            <div class="flex justify-between items-start mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400 bg-slate-100 px-2.5 py-1 rounded-lg">KPI 08</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-100">
+                <i class="fa-solid fa-xmark"></i> ไม่ผ่าน
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-slate-900 text-lg mb-4">พนักงานส่งไคเซ็น</h3>
+            <div class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-100 text-sm">
+              <div class="flex justify-between items-center text-slate-600">
+                <span class="text-xs font-medium">เกณฑ์ พ.ย.</span>
+                <span class="font-bold text-slate-900">&gt; 5 หัวข้อ</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-600 pt-2 border-t border-slate-200/60">
+                <span class="text-xs font-medium">ผลจริง พ.ย.</span>
+                <span class="font-bold text-rose-600">0 หัวข้อ</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+            <span>เทียบ ต.ค.</span>
+            <span class="font-bold text-slate-600">0 หัวข้อ</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Section: Visual Charts Dashboard -->
+    <section id="charts-section" class="grid grid-cols-1 lg:grid-cols-2 gap-6 scroll-mt-24">
+      <!-- Sales Trend Chart -->
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-display font-bold text-lg text-slate-900">แนวโน้มยอดขายรายเดือน (ม.ค. - พ.ย. 2569)</h3>
+            <p class="text-xs text-slate-500">เปรียบเทียบผลจริงกับเป้าหมายยอดขาย (หน่วย: บาท)</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+        </div>
+        <div class="relative flex-1 min-h-[300px]">
+          <canvas id="salesChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Net Profit & Delivery Error Chart -->
+      <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-display font-bold text-lg text-slate-900">อัตรากำไรสุทธิ & ข้อผิดพลาดจัดส่ง</h3>
+            <p class="text-xs text-slate-500">เปรียบเทียบแนวโน้มตลอดปี 2569 (หน่วย: %)</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-chart-column"></i>
+          </div>
+        </div>
+        <div class="relative flex-1 min-h-[300px]">
+          <canvas id="kpiDualChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Detailed Table -->
+    <section id="detail" class="space-y-4 scroll-mt-24">
+      <div>
+        <h2 class="text-2xl font-display font-extrabold text-slate-900 flex items-center gap-2.5">
+          <span class="w-3 h-8 bg-indigo-600 rounded-full inline-block"></span>
+          ตารางเปรียบเทียบเป้าหมายและผลการดำเนินงาน
+        </h2>
+        <p class="text-slate-500 text-sm mt-0.5">ค่าเริ่มต้น เป้าหมายประจำเดือน และผลสรุปตามชีตข้อมูลทางการ</p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="overflow-x-auto custom-scrollbar" tabindex="0">
+          <table class="w-full text-right border-collapse min-w-[840px]">
+            <thead>
+              <tr class="bg-slate-100/80 text-slate-700 font-display font-bold text-sm">
+                <th class="text-left py-4 px-5">ตัวชี้วัด</th>
+                <th class="py-4 px-4">ค่าเริ่มต้น</th>
+                <th class="py-4 px-4">เกณฑ์ พ.ย.</th>
+                <th class="py-4 px-4">ผลจริง พ.ย.</th>
+                <th class="py-4 px-4">ผลจริง − เป้า</th>
+                <th class="py-4 px-4">ผลสรุปในชีต</th>
+                <th class="py-4 px-5 text-center">สถานะ</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm font-medium">
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-4 px-5 font-bold text-slate-900">1. ยอดขาย</th>
+                <td class="py-4 px-4 text-slate-600">112,338,750.60 บาท</td>
+                <td class="py-4 px-4 text-slate-600">&gt; 13,000,000.00 บาท</td>
+                <td class="py-4 px-4 font-bold text-slate-900">8,267,378.72 บาท</td>
+                <td class="py-4 px-4 text-rose-600">-4,732,621.28 บาท</td>
+                <td class="py-4 px-4 text-slate-600">102,866,567.37 บาท</td>
+                <td class="py-4 px-5 text-center">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-100">
+                    ไม่ผ่าน
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-4 px-5 font-bold text-slate-900">2. ข้อผิดพลาดจากการจัดส่ง</th>
+                <td class="py-4 px-4 text-slate-600">2.06%</td>
+                <td class="py-4 px-4 text-slate-600">&lt; 1.50%</td>
+                <td class="py-4 px-4 font-bold text-slate-900">0.98%</td>
+                <td class="py-4 px-4 text-emerald-600">-0.52 จุดเปอร์เซ็นต์</td>
+                <td class="py-4 px-4 text-slate-600">1.09%</td>
+                <td class="py-4 px-5 text-center">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-100">
+                    ผ่าน
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-4 px-5 font-bold text-slate-900">3. กำไรสุทธิก่อนหักภาษี</th>
+                <td class="py-4 px-4 text-slate-600">-1.96%</td>
+                <td class="py-4 px-4 text-slate-600">&gt; 1.00%</td>
+                <td class="py-4 px-4 font-bold text-rose-600">-6.02%</td>
+                <td class="py-4 px-4 text-rose-600">-7.02 จุดเปอร์เซ็นต์</td>
+                <td class="py-4 px-4 text-slate-600">-1.14%</td>
+                <td class="py-4 px-5 text-center">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-100">
+                    ไม่ผ่าน
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-4 px-5 font-bold text-slate-900">4. สินค้าคงคลังต่อยอดขาย</th>
+                <td class="py-4 px-4 text-slate-600">1.53 เดือน</td>
+                <td class="py-4 px-4 text-slate-600">&lt; 1.40 เดือน</td>
+                <td class="py-4 px-4 font-bold text-rose-600">1.88 เดือน</td>
+                <td class="py-4 px-4 text-rose-600">+0.48 เดือน</td>
+                <td class="py-4 px-4 text-slate-600">1.59 เดือน</td>
+                <td class="py-4 px-5 text-center">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-100">
+                    ไม่ผ่าน
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-4 px-5 font-bold text-slate-900">5. ส่งมอบลูกค้าภายใน 3 วัน</th>
+                <td class="py-4 px-4 text-slate-600">90.18%</td>
+                <td class="py-4 px-4 text-slate-600">&gt; 95.00%</td>
+                <td class="py-4 px-4 font-bold text-rose-600">84.84%</td>
+                <td class="py-4 px-4 text-rose-600">-10.16 จุดเปอร์เซ็นต์</td>
+                <td class="py-4 px-4 text-slate-600">81.37%</td>
+                <td class="py-4 px-5 text-center">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-100">
+                    ไม่ผ่าน
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-4 px-5 font-bold text-slate-900">6. อุบัติเหตุถึงขั้นหยุดงาน</th>
+                <td class="py-4 px-4 text-slate-600">1 ครั้ง</td>
+                <td class="py-4 px-4 text-slate-600">= 0 ครั้ง</td>
+                <td class="py-4 px-4 font-bold text-emerald-600">0 ครั้ง</td>
+                <td class="py-4 px-4 text-slate-600">0 ครั้ง</td>
+                <td class="py-4 px-4 text-slate-600">1 ครั้ง</td>
+                <td class="py-4 px-5 text-center">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-100">
+                    ผ่าน
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-4 px-5 font-bold text-slate-900">7. อัตราการมาทำงาน</th>
+                <td class="py-4 px-4 text-slate-600">99.00%</td>
+                <td class="py-4 px-4 text-slate-600">&gt; 98.00%</td>
+                <td class="py-4 px-4 font-bold text-emerald-600">98.20%</td>
+                <td class="py-4 px-4 text-emerald-600">+0.20 จุดเปอร์เซ็นต์</td>
+                <td class="py-4 px-4 text-slate-600">98.55%</td>
+                <td class="py-4 px-5 text-center">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-100">
+                    ผ่าน
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-4 px-5 font-bold text-slate-900">8. พนักงานส่งไคเซ็นแต่ละเดือน</th>
+                <td class="py-4 px-4 text-slate-600">—</td>
+                <td class="py-4 px-4 text-slate-600">&gt; 5 หัวข้อ</td>
+                <td class="py-4 px-4 font-bold text-rose-600">0 หัวข้อ</td>
+                <td class="py-4 px-4 text-rose-600">-5 หัวข้อ</td>
+                <td class="py-4 px-4 text-slate-600">3 หัวข้อ</td>
+                <td class="py-4 px-5 text-center">
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-100">
+                    ไม่ผ่าน
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bg-slate-50 px-6 py-3 border-t border-slate-200/80 text-xs text-slate-500 font-medium">
+          <i class="fa-solid fa-circle-info text-indigo-500"></i> ผลสรุปใช้ค่าจากคอลัมน์ “สรุป” ตามต้นฉบับโดยตรง ไม่ได้คำนวณใหม่
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Monthly Trend Table & Collapsible Target Table -->
+    <section id="trend" class="space-y-4 scroll-mt-24 pb-12">
+      <div>
+        <h2 class="text-2xl font-display font-extrabold text-slate-900 flex items-center gap-2.5">
+          <span class="w-3 h-8 bg-indigo-600 rounded-full inline-block"></span>
+          แนวโน้มผลการดำเนินงานรายเดือน มกราคม – พฤศจิกายน 2569
+        </h2>
+        <p class="text-slate-500 text-sm mt-0.5">ผลจริงรายเดือน พร้อมไฮไลต์เดือนพฤศจิกายน</p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="overflow-x-auto custom-scrollbar" tabindex="0">
+          <table class="w-full text-right border-collapse min-w-[1000px]">
+            <thead>
+              <tr class="bg-slate-100/80 text-slate-700 font-display font-bold text-xs sm:text-sm">
+                <th class="text-left py-4 px-5">ตัวชี้วัด / หน่วย</th>
+                <th class="py-3 px-3">ม.ค.</th>
+                <th class="py-3 px-3">ก.พ.</th>
+                <th class="py-3 px-3">มี.ค.</th>
+                <th class="py-3 px-3">เม.ย.</th>
+                <th class="py-3 px-3">พ.ค.</th>
+                <th class="py-3 px-3">มิ.ย.</th>
+                <th class="py-3 px-3">ก.ค.</th>
+                <th class="py-3 px-3">ส.ค.</th>
+                <th class="py-3 px-3">ก.ย.</th>
+                <th class="py-3 px-3">ต.ค.</th>
+                <th class="py-3 px-4 bg-indigo-50 text-indigo-900 font-extrabold">พ.ย. (ปัจจุบัน)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs sm:text-sm font-medium">
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-3.5 px-5 font-bold text-slate-900">ยอดขาย <span class="block font-normal text-slate-400 text-[11px]">บาท</span></th>
+                <td class="py-3.5 px-3 text-slate-600">12,925,623</td>
+                <td class="py-3.5 px-3 text-slate-600">9,795,908</td>
+                <td class="py-3.5 px-3 text-slate-600">13,888,829</td>
+                <td class="py-3.5 px-3 text-slate-600">10,504,419</td>
+                <td class="py-3.5 px-3 text-slate-600">10,366,787</td>
+                <td class="py-3.5 px-3 text-slate-600">8,170,439</td>
+                <td class="py-3.5 px-3 text-slate-600">7,170,375</td>
+                <td class="py-3.5 px-3 text-slate-600">5,898,357</td>
+                <td class="py-3.5 px-3 text-slate-600">5,907,119</td>
+                <td class="py-3.5 px-3 text-slate-600">9,971,332</td>
+                <td class="py-3.5 px-4 bg-indigo-50/70 font-bold text-indigo-900">8,267,379</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-3.5 px-5 font-bold text-slate-900">ข้อผิดพลาดจัดส่ง <span class="block font-normal text-slate-400 text-[11px]">%</span></th>
+                <td class="py-3.5 px-3 text-slate-600">1.35</td>
+                <td class="py-3.5 px-3 text-slate-600">0.89</td>
+                <td class="py-3.5 px-3 text-slate-600">0.83</td>
+                <td class="py-3.5 px-3 text-slate-600">0.96</td>
+                <td class="py-3.5 px-3 text-slate-600">1.60</td>
+                <td class="py-3.5 px-3 text-slate-600">0.66</td>
+                <td class="py-3.5 px-3 text-slate-600">0.50</td>
+                <td class="py-3.5 px-3 text-slate-600">0.88</td>
+                <td class="py-3.5 px-3 text-slate-600">0.96</td>
+                <td class="py-3.5 px-3 text-slate-600">2.07</td>
+                <td class="py-3.5 px-4 bg-indigo-50/70 font-bold text-indigo-900">0.98</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-3.5 px-5 font-bold text-slate-900">กำไรสุทธิก่อนหักภาษี <span class="block font-normal text-slate-400 text-[11px]">%</span></th>
+                <td class="py-3.5 px-3 text-slate-600">4.77</td>
+                <td class="py-3.5 px-3 text-slate-600">-1.36</td>
+                <td class="py-3.5 px-3 text-slate-600">4.66</td>
+                <td class="py-3.5 px-3 text-slate-600">5.24</td>
+                <td class="py-3.5 px-3 text-slate-600">1.93</td>
+                <td class="py-3.5 px-3 text-slate-600">-5.85</td>
+                <td class="py-3.5 px-3 text-slate-600">-7.47</td>
+                <td class="py-3.5 px-3 text-slate-600">-9.61</td>
+                <td class="py-3.5 px-3 text-slate-600">-9.83</td>
+                <td class="py-3.5 px-3 text-slate-600">-4.47</td>
+                <td class="py-3.5 px-4 bg-indigo-50/70 font-bold text-rose-600">-6.02</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-3.5 px-5 font-bold text-slate-900">สินค้าคงคลังต่อยอดขาย <span class="block font-normal text-slate-400 text-[11px]">เดือน</span></th>
+                <td class="py-3.5 px-3 text-slate-600">1.16</td>
+                <td class="py-3.5 px-3 text-slate-600">1.36</td>
+                <td class="py-3.5 px-3 text-slate-600">1.16</td>
+                <td class="py-3.5 px-3 text-slate-600">1.41</td>
+                <td class="py-3.5 px-3 text-slate-600">1.40</td>
+                <td class="py-3.5 px-3 text-slate-600">1.75</td>
+                <td class="py-3.5 px-3 text-slate-600">2.16</td>
+                <td class="py-3.5 px-3 text-slate-600">2.52</td>
+                <td class="py-3.5 px-3 text-slate-600">2.62</td>
+                <td class="py-3.5 px-3 text-slate-600">1.52</td>
+                <td class="py-3.5 px-4 bg-indigo-50/70 font-bold text-indigo-900">1.88</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-3.5 px-5 font-bold text-slate-900">ส่งมอบลูกค้าภายใน 3 วัน <span class="block font-normal text-slate-400 text-[11px]">%</span></th>
+                <td class="py-3.5 px-3 text-slate-600">84.36</td>
+                <td class="py-3.5 px-3 text-slate-600">83.45</td>
+                <td class="py-3.5 px-3 text-slate-600">80.20</td>
+                <td class="py-3.5 px-3 text-slate-600">83.72</td>
+                <td class="py-3.5 px-3 text-slate-600">84.80</td>
+                <td class="py-3.5 px-3 text-slate-600">83.41</td>
+                <td class="py-3.5 px-3 text-slate-600">78.70</td>
+                <td class="py-3.5 px-3 text-slate-600">77.88</td>
+                <td class="py-3.5 px-3 text-slate-600">72.03</td>
+                <td class="py-3.5 px-3 text-slate-600">76.03</td>
+                <td class="py-3.5 px-4 bg-indigo-50/70 font-bold text-indigo-900">84.84</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-3.5 px-5 font-bold text-slate-900">อุบัติเหตุถึงขั้นหยุดงาน <span class="block font-normal text-slate-400 text-[11px]">ครั้ง</span></th>
+                <td class="py-3.5 px-3 text-slate-600">0</td>
+                <td class="py-3.5 px-3 text-slate-600">1</td>
+                <td class="py-3.5 px-3 text-slate-600">0</td>
+                <td class="py-3.5 px-3 text-slate-600">0</td>
+                <td class="py-3.5 px-3 text-slate-600">0</td>
+                <td class="py-3.5 px-3 text-slate-600">0</td>
+                <td class="py-3.5 px-3 text-slate-600">0</td>
+                <td class="py-3.5 px-3 text-slate-600">0</td>
+                <td class="py-3.5 px-3 text-slate-600">0</td>
+                <td class="py-3.5 px-3 text-slate-600">0</td>
+                <td class="py-3.5 px-4 bg-indigo-50/70 font-bold text-emerald-600">0</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-3.5 px-5 font-bold text-slate-900">อัตราการมาทำงาน <span class="block font-normal text-slate-400 text-[11px]">%</span></th>
+                <td class="py-3.5 px-3 text-slate-600">97.73</td>
+                <td class="py-3.5 px-3 text-slate-600">98.30</td>
+                <td class="py-3.5 px-3 text-slate-600">99.13</td>
+                <td class="py-3.5 px-3 text-slate-600">99.38</td>
+                <td class="py-3.5 px-3 text-slate-600">98.91</td>
+                <td class="py-3.5 px-3 text-slate-600">96.60</td>
+                <td class="py-3.5 px-3 text-slate-600">98.78</td>
+                <td class="py-3.5 px-3 text-slate-600">98.83</td>
+                <td class="py-3.5 px-3 text-slate-600">99.29</td>
+                <td class="py-3.5 px-3 text-slate-600">98.95</td>
+                <td class="py-3.5 px-4 bg-indigo-50/70 font-bold text-indigo-900">98.20</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <th scope="row" class="text-left py-3.5 px-5 font-bold text-slate-900">พนักงานส่งไคเซ็น <span class="block font-normal text-slate-400 text-[11px]">หัวข้อ</span></th>
+                <td class="py-3.5 px-3 text-slate-600">7</td>
+                <td class="py-3.5 px-3 text-slate-600">3</td>
+                <td class="py-3.5 px-3 text-slate-600">6</td>
+                <td class="py-3.5 px-3 text-slate-600">2</td>
+                <td class="py-3.5 px-3 text-slate-600">5</td>
+                <td class="py-3.5 px-3 text-slate-600">1</td>
+                <td class="py-3.5 px-3 text-slate-600">6</td>
+                <td class="py-3.5 px-3 text-slate-600">3</td>
+                <td class="py-3.5 px-3 text-slate-600">0</td>
+                <td class="py-3.5 px-3 text-slate-600">0</td>
+                <td class="py-3.5 px-4 bg-indigo-50/70 font-bold text-rose-600">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Target Table -->
+        <details class="border-t border-slate-200/80 group">
+          <summary class="cursor-pointer bg-slate-50 hover:bg-slate-100/80 px-6 py-4 font-display font-bold text-slate-800 text-sm flex items-center justify-between transition">
+            <span class="flex items-center gap-2">
+              <i class="fa-solid fa-bullseye text-indigo-600"></i> ดูตารางเป้าหมายรายเดือน (Target Table)
+            </span>
+            <i class="fa-solid fa-chevron-down group-open:rotate-180 transition duration-300 text-slate-400"></i>
+          </summary>
+          <div class="overflow-x-auto custom-scrollbar p-6 bg-white" tabindex="0">
+            <table class="w-full text-right border-collapse min-w-[1000px]">
+              <thead>
+                <tr class="bg-slate-100/80 text-slate-700 font-display font-bold text-xs sm:text-sm">
+                  <th class="text-left py-3 px-4">ตัวชี้วัด / หน่วย</th>
+                  <th class="py-3 px-2">ม.ค.</th>
+                  <th class="py-3 px-2">ก.พ.</th>
+                  <th class="py-3 px-2">มี.ค.</th>
+                  <th class="py-3 px-2">เม.ย.</th>
+                  <th class="py-3 px-2">พ.ค.</th>
+                  <th class="py-3 px-2">มิ.ย.</th>
+                  <th class="py-3 px-2">ก.ค.</th>
+                  <th class="py-3 px-2">ส.ค.</th>
+                  <th class="py-3 px-2">ก.ย.</th>
+                  <th class="py-3 px-2">ต.ค.</th>
+                  <th class="py-3 px-3 bg-indigo-50 text-indigo-900 font-extrabold">พ.ย.</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-xs sm:text-sm text-slate-600 font-medium">
+                <tr>
+                  <th scope="row" class="text-left py-3 px-4 font-bold text-slate-800">ยอดขาย (บาท)</th>
+                  <td>15,000,000</td><td>14,000,000</td><td>14,000,000</td><td>13,000,000</td><td>14,000,000</td><td>13,000,000</td><td>7,000,000</td><td>7,000,000</td><td>7,000,000</td><td>13,000,000</td><td class="bg-indigo-50/50 font-bold text-indigo-900">13,000,000</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-left py-3 px-4 font-bold text-slate-800">ข้อผิดพลาดจัดส่ง (%)</th>
+                  <td>1.50</td><td>1.50</td><td>1.50</td><td>1.50</td><td>1.50</td><td>1.50</td><td>1.50</td><td>1.50</td><td>1.50</td><td>1.50</td><td class="bg-indigo-50/50 font-bold text-indigo-900">1.50</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-left py-3 px-4 font-bold text-slate-800">กำไรสุทธิ (%)</th>
+                  <td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td>1.00</td><td class="bg-indigo-50/50 font-bold text-indigo-900">1.00</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-left py-3 px-4 font-bold text-slate-800">สินค้าคงคลัง (เดือน)</th>
+                  <td>1.40</td><td>1.40</td><td>1.40</td><td>1.40</td><td>1.40</td><td>1.40</td><td>1.40</td><td>1.40</td><td>1.40</td><td>1.40</td><td class="bg-indigo-50/50 font-bold text-indigo-900">1.40</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-left py-3 px-4 font-bold text-slate-800">ส่งมอบลูกค้า (%)</th>
+                  <td>95.00</td><td>95.00</td><td>95.00</td><td>95.00</td><td>95.00</td><td>95.00</td><td>95.00</td><td>95.00</td><td>95.00</td><td>95.00</td><td class="bg-indigo-50/50 font-bold text-indigo-900">95.00</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-left py-3 px-4 font-bold text-slate-800">อุบัติเหตุ (ครั้ง)</th>
+                  <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="bg-indigo-50/50 font-bold text-indigo-900">0</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-left py-3 px-4 font-bold text-slate-800">อัตราการมาทำงาน (%)</th>
+                  <td>98.00</td><td>98.00</td><td>98.00</td><td>98.00</td><td>98.00</td><td>98.00</td><td>98.00</td><td>98.00</td><td>98.00</td><td>98.00</td><td class="bg-indigo-50/50 font-bold text-indigo-900">98.00</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="text-left py-3 px-4 font-bold text-slate-800">พนักงานส่งไคเซ็น (หัวข้อ)</th>
+                  <td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td class="bg-indigo-50/50 font-bold text-indigo-900">5</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-6 pb-12 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-medium">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-file-excel text-emerald-600"></i>
+        <span>ที่มา: 3.Policy Deployment PTS-260101(3).xlsx · Sheet “Project Tracking”</span>
+      </div>
+      <div>
+        <a href="#dashboard" class="hover:text-indigo-600 font-bold inline-flex items-center gap-1 transition">
+          <i class="fa-solid fa-arrow-up"></i> กลับด้านบน
+        </a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Script for Chart.js Initialization -->
+  <script>
+    // Sales Trend Chart
+    const salesCtx = document.getElementById('salesChart').getContext('2d');
+    const salesChart = new Chart(salesCtx, {
+      type: 'line',
+      data: {
+        labels: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.'],
+        datasets: [
+          {
+            label: 'ยอดขายจริง (ล้านบาท)',
+            data: [12.93, 9.80, 13.89, 10.50, 10.37, 8.17, 7.17, 5.90, 5.91, 9.97, 8.27],
+            borderColor: '#6366f1',
+            backgroundColor: 'rgba(99, 102, 241, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.3,
+            pointBackgroundColor: '#6366f1',
+            pointRadius: 4,
+            pointHoverRadius: 6
+          },
+          {
+            label: 'เป้าหมายยอดขาย (ล้านบาท)',
+            data: [15.0, 14.0, 14.0, 13.0, 14.0, 13.0, 7.0, 7.0, 7.0, 13.0, 13.0],
+            borderColor: '#cbd5e1',
+            borderDash: [5, 5],
+            borderWidth: 2,
+            fill: false,
+            tension: 0.3,
+            pointRadius: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { font: { family: 'Sarabun', size: 12 }, usePointStyle: true }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: '#f1f5f9' },
+            ticks: { font: { family: 'Sarabun', size: 11 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: 'Sarabun', size: 11 } }
+          }
+        }
+      }
+    });
+
+    // Net Profit & Delivery Error Dual Chart
+    const dualCtx = document.getElementById('kpiDualChart').getContext('2d');
+    const kpiDualChart = new Chart(dualCtx, {
+      type: 'bar',
+      data: {
+        labels: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.'],
+        datasets: [
+          {
+            label: 'กำไรสุทธิก่อนหักภาษี (%)',
+            data: [4.77, -1.36, 4.66, 5.24, 1.93, -5.85, -7.47, -9.61, -9.83, -4.47, -6.02],
+            backgroundColor: context => {
+              const val = context.raw;
+              return val >= 0 ? '#10b981' : '#f43f5e';
+            },
+            borderRadius: 6,
+            barPercentage: 0.6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { font: { family: 'Sarabun', size: 12 }, usePointStyle: true }
+          }
+        },
+        scales: {
+          y: {
+            grid: { color: '#f1f5f9' },
+            ticks: { font: { family: 'Sarabun', size: 11 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: 'Sarabun', size: 11 } }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

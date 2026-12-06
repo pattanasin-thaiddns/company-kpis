@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สรุปรายงานประจำเดือนพฤศจิกายน 2569 - บริษัท พัฒนาสิน ไทยเทรดดิ้ง จำกัด</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f3f4f6; /* Gray-100 */
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen pb-10">
+
+    <!-- Header Section -->
+    <header class="bg-blue-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <div class="bg-white p-2 rounded-full h-12 w-12 flex items-center justify-center text-blue-800 font-bold text-xl shadow-inner">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-tight">บริษัท พัฒนาสิน ไทยเทรดดิ้ง จำกัด</h1>
+                    <p class="text-blue-200 text-xs md:text-sm">ระบบสรุปรายงานการปฏิบัติงานและความปลอดภัย</p>
+                </div>
+            </div>
+            <div class="text-right hidden md:block">
+                <p class="text-sm font-semibold text-blue-100"><i class="fa-regular fa-calendar-alt mr-2"></i>สรุปรายงานประจำเดือน</p>
+                <p class="text-xl font-bold text-yellow-300">พฤศจิกายน 2569</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 mt-8">
+        <!-- Mobile Header (Visible only on small screens) -->
+        <div class="md:hidden bg-white rounded-lg shadow p-4 mb-6 text-center border-l-4 border-blue-600">
+             <p class="text-sm font-semibold text-gray-500">สรุปรายงานประจำเดือน</p>
+             <p class="text-2xl font-bold text-blue-800">พฤศจิกายน 2569</p>
+        </div>
+
+        <!-- Top KPI Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Attendance Card 1 (Nov) -->
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover border-t-4 border-emerald-500 flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 font-medium mb-1">อัตราการมาทำงานเดือน พ.ย.</p>
+                    <h2 class="text-3xl font-bold text-gray-800">98.20<span class="text-lg text-gray-500">%</span></h2>
+                    <p class="text-xs text-gray-500 mt-2"><i class="fa-solid fa-info-circle mr-1"></i>หักลบวันลาป่วยจากอุบัติเหตุส่วนตัว</p>
+                </div>
+                <div class="bg-emerald-100 text-emerald-600 p-4 rounded-full h-16 w-16 flex items-center justify-center text-2xl shrink-0">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+            </div>
+
+            <!-- Attendance Card 2 (2026 Avg) -->
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover border-t-4 border-blue-500 flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 font-medium mb-1">อัตราการมาทำงานเฉลี่ยปี 2026</p>
+                    <h2 class="text-3xl font-bold text-gray-800">98.55<span class="text-lg text-gray-500">%</span></h2>
+                    <p class="text-xs text-blue-600 mt-2 font-medium"><i class="fa-solid fa-chart-line mr-1"></i>สูงกว่าเกณฑ์มาตรฐาน</p>
+                </div>
+                <div class="bg-blue-100 text-blue-600 p-4 rounded-full h-16 w-16 flex items-center justify-center text-2xl shrink-0">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+            </div>
+
+            <!-- Accident Card (KPI) -->
+            <div class="bg-white rounded-xl shadow-md p-6 card-hover border-t-4 border-amber-500 flex items-center justify-between relative overflow-hidden">
+                <div class="z-10">
+                    <p class="text-sm text-gray-500 font-medium mb-1">อุบัติเหตุจากการทำงาน (หยุดงาน)</p>
+                    <h2 class="text-3xl font-bold text-gray-800">0<span class="text-lg text-gray-500 ml-1">ครั้ง</span></h2>
+                    <div class="mt-2 flex flex-wrap gap-1">
+                        <span class="text-xs text-green-700 font-medium bg-green-100 px-2 py-0.5 rounded"><i class="fa-solid fa-check mr-1"></i>ผ่านเกณฑ์ KPI</span>
+                        <span class="text-xs text-amber-800 font-medium bg-amber-100 px-2 py-0.5 rounded"><i class="fa-solid fa-triangle-exclamation mr-1"></i>นอกเวลางาน 1 ครั้ง</span>
+                    </div>
+                </div>
+                <div class="bg-amber-100 text-amber-600 p-4 rounded-full h-16 w-16 flex items-center justify-center text-2xl z-10 shrink-0">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <i class="fa-solid fa-helmet-safety absolute -right-3 -bottom-3 text-7xl text-amber-50 opacity-60 z-0"></i>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column: Chart & Executive Summary -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Attendance Chart -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2 flex items-center">
+                        <i class="fa-solid fa-chart-bar text-blue-600 mr-2"></i>เปรียบเทียบอัตราการมาทำงาน
+                    </h3>
+                    <div class="relative h-60 w-full">
+                        <canvas id="attendanceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Section 1: KPI Summary Table -->
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-blue-600">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                        <i class="fa-solid fa-table-list text-blue-600 mr-2"></i>1. สรุปข้อมูลอุบัติเหตุ
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100 text-gray-700 border-b">
+                                    <th class="py-2 px-3 font-semibold">รายการ</th>
+                                    <th class="py-2 px-2 text-center font-semibold">จำนวน</th>
+                                    <th class="py-2 px-2 text-center font-semibold">การนับ KPI</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr>
+                                    <td class="py-2.5 px-3 text-gray-700">อุบัติเหตุจากการปฏิบัติงานถึงขั้นหยุดงาน</td>
+                                    <td class="py-2.5 px-2 text-center font-bold text-green-600">0 ครั้ง</td>
+                                    <td class="py-2.5 px-2 text-center">
+                                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2 py-0.5 rounded">นับใน KPI</span>
+                                    </td>
+                                </tr>
+                                <tr class="bg-amber-50/50">
+                                    <td class="py-2.5 px-3 text-gray-700">อุบัติเหตุนอกเวลางาน (ส่วนบุคคล)</td>
+                                    <td class="py-2.5 px-2 text-center font-bold text-amber-600">1 ครั้ง</td>
+                                    <td class="py-2.5 px-2 text-center">
+                                        <span class="bg-gray-200 text-gray-700 text-xs font-semibold px-2 py-0.5 rounded">ไม่นับใน KPI</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section 5: Executive Summary -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-xl shadow-md p-6">
+                    <h3 class="text-lg font-bold text-yellow-400 mb-3 flex items-center">
+                        <i class="fa-solid fa-user-tie mr-2"></i>5. สรุปเสนอผู้บริหาร
+                    </h3>
+                    <p class="text-sm text-gray-200 leading-relaxed mb-3">
+                        ประจำเดือนพฤศจิกายน 2569 บริษัทมีรายงานอุบัติเหตุนอกเวลางานจำนวน <strong class="text-yellow-300">1 ครั้ง</strong> ส่งผลให้พนักงานต้องหยุดพักรักษาตัว <strong class="text-yellow-300">5 วันทำงาน</strong>
+                    </p>
+                    <div class="bg-slate-700/60 p-3 rounded-lg border border-slate-600 text-xs text-gray-300 leading-relaxed">
+                        เหตุการณ์ดังกล่าว <strong>ไม่นับรวมใน KPI</strong> อุบัติเหตุจากการทำงานถึงขั้นหยุดงาน แต่บันทึกไว้เป็นข้อมูลประกอบรายงานด้านความปลอดภัยและการบริหารกำลังคน เพื่อใช้ติดตามและวางแผนป้องกันความเสี่ยงต่อไป
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Detailed Accident & Safety Report -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden h-full flex flex-col">
+                    <!-- Report Header -->
+                    <div class="bg-amber-600 px-6 py-4 flex flex-wrap justify-between items-center gap-2">
+                        <div>
+                            <h2 class="text-lg md:text-xl font-bold text-white flex items-center">
+                                <i class="fa-solid fa-file-medical mr-2"></i>รายงานอุบัติเหตุและความปลอดภัย
+                            </h2>
+                            <p class="text-amber-100 text-xs mt-0.5">บริษัท พัฒนาสิน ไทยเทรดดิ้ง จำกัด</p>
+                        </div>
+                        <span class="bg-white text-amber-700 text-xs font-bold px-3 py-1.5 rounded-full shadow">
+                            ประจำเดือนพฤศจิกายน 2569
+                        </span>
+                    </div>
+                    
+                    <!-- Report Body -->
+                    <div class="p-6 md:p-8 space-y-6 flex-grow">
+                        
+                        <!-- Section 2: Off-duty Accident Details -->
+                        <div class="border border-amber-200 rounded-xl bg-amber-50/30 p-5">
+                            <h3 class="text-base md:text-lg font-bold text-amber-800 mb-4 flex items-center border-b border-amber-200 pb-2">
+                                <i class="fa-solid fa-motorcycle mr-2 text-amber-600"></i>2. รายละเอียดอุบัติเหตุนอกเวลางาน
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-100">
+                                    <span class="text-xs text-gray-500 block mb-1">ประเภทเหตุการณ์</span>
+                                    <span class="font-semibold text-gray-800">อุบัติเหตุส่วนบุคคล ไม่เกี่ยวข้องกับการปฏิบัติงาน</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-100">
+                                    <span class="text-xs text-gray-500 block mb-1">ประเภทการลา</span>
+                                    <span class="font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded inline-block">ลาป่วย เนื่องจากอุบัติเหตุส่วนตัว</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-100">
+                                    <span class="text-xs text-gray-500 block mb-1">ระยะเวลาลาหยุด</span>
+                                    <span class="font-semibold text-gray-800"><i class="fa-regular fa-calendar mr-1 text-amber-600"></i>4–9 พฤศจิกายน 2569</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-100">
+                                    <span class="text-xs text-gray-500 block mb-1">จำนวนวันลา</span>
+                                    <span class="font-bold text-red-600">5 วันทำงาน <span class="text-xs font-normal text-gray-500">(กรณีหยุดประจำสัปดาห์วันอาทิตย์)</span></span>
+                                </div>
+                                <div class="md:col-span-2 bg-white p-3.5 rounded-lg shadow-sm border border-gray-100">
+                                    <span class="text-xs text-gray-500 block mb-1">ลักษณะเหตุการณ์</span>
+                                    <p class="text-gray-800 font-medium">พนักงานประสบอุบัติเหตุจากสุนัขวิ่งตัดหน้ารถ ทำให้ได้รับบาดเจ็บและจำเป็นต้องหยุดพักรักษาตัว</p>
+                                </div>
+                                <div class="md:col-span-2 bg-white p-3.5 rounded-lg shadow-sm border border-gray-100">
+                                    <span class="text-xs text-gray-500 block mb-1">ผลกระทบต่อการปฏิบัติงาน</span>
+                                    <p class="text-gray-700">พนักงานไม่สามารถเข้าปฏิบัติงานได้ตามปกติในช่วงพักรักษาตัว โดยหัวหน้างานควรจัดสรรกำลังคนทดแทนตามความเหมาะสม</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 3: KPI Consideration -->
+                        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-5">
+                            <h3 class="text-base md:text-lg font-bold text-blue-900 mb-2 flex items-center">
+                                <i class="fa-solid fa-scale-balanced mr-2 text-blue-600"></i>3. การพิจารณาผลต่อ KPI
+                            </h3>
+                            <p class="text-sm text-gray-700 leading-relaxed mb-2">
+                                เหตุการณ์ดังกล่าวเป็นอุบัติเหตุส่วนบุคคลที่เกิดขึ้นนอกเวลาปฏิบัติงาน ไม่ได้มีสาเหตุจากการทำงาน <strong class="text-blue-800">จึงไม่นำมารวมคำนวณตัวชี้วัด KPI ด้านอุบัติเหตุจากการทำงานถึงขั้นหยุดงาน</strong>
+                            </p>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                อย่างไรก็ตาม บริษัทนำข้อมูลมาบันทึกในรายงานประจำเดือน เพื่อให้ผู้บริหารรับทราบสถานการณ์ด้านความปลอดภัยและผลกระทบต่อกำลังคน
+                            </p>
+                        </div>
+
+                        <!-- Section 4: Follow-up & Preventive Measures -->
+                        <div class="border border-gray-200 rounded-xl p-5 bg-gray-50/50">
+                            <h3 class="text-base md:text-lg font-bold text-gray-800 mb-3 flex items-center">
+                                <i class="fa-solid fa-list-check mr-2 text-emerald-600"></i>4. แนวทางติดตามและป้องกัน
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                                <div class="flex items-start bg-white p-3 rounded-lg border border-gray-100 shadow-sm">
+                                    <span class="bg-emerald-100 text-emerald-700 font-bold rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 shrink-0 mt-0.5">1</span>
+                                    <p class="text-gray-700">ติดตามอาการบาดเจ็บและความพร้อมของพนักงานก่อนกลับเข้าปฏิบัติงาน</p>
+                                </div>
+                                <div class="flex items-start bg-white p-3 rounded-lg border border-gray-100 shadow-sm">
+                                    <span class="bg-emerald-100 text-emerald-700 font-bold rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 shrink-0 mt-0.5">2</span>
+                                    <p class="text-gray-700">จัดสรรกำลังคนทดแทนระหว่างพนักงานลาป่วย เพื่อลดผลกระทบต่อการดำเนินงาน</p>
+                                </div>
+                                <div class="flex items-start bg-white p-3 rounded-lg border border-gray-100 shadow-sm">
+                                    <span class="bg-emerald-100 text-emerald-700 font-bold rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 shrink-0 mt-0.5">3</span>
+                                    <p class="text-gray-700">ประชาสัมพันธ์การขับขี่อย่างปลอดภัย โดยเฉพาะการระมัดระวังสัตว์วิ่งตัดหน้ารถ</p>
+                                </div>
+                                <div class="flex items-start bg-white p-3 rounded-lg border border-gray-100 shadow-sm">
+                                    <span class="bg-emerald-100 text-emerald-700 font-bold rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 shrink-0 mt-0.5">4</span>
+                                    <p class="text-gray-700">บันทึกเหตุการณ์แยกประเภทระหว่างอุบัติเหตุจากการทำงานและอุบัติเหตุส่วนบุคคล เพื่อให้ข้อมูล KPI ถูกต้อง</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-6 mt-12">
+        <div class="container mx-auto px-4 text-center text-sm">
+            <p>&copy; 2026 บริษัท พัฒนาสิน ไทยเทรดดิ้ง จำกัด. เอกสารใช้ภายในองค์กรเท่านั้น</p>
+            <p class="mt-1 text-xs text-gray-500">สรุปรายงานประจำเดือนพฤศจิกายน 2569</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('attendanceChart').getContext('2d');
+            
+            // Setup gradients
+            const gradientBlue = ctx.createLinearGradient(0, 0, 0, 300);
+            gradientBlue.addColorStop(0, 'rgba(59, 130, 246, 0.85)');   // blue-500
+            gradientBlue.addColorStop(1, 'rgba(59, 130, 246, 0.25)');
+
+            const gradientEmerald = ctx.createLinearGradient(0, 0, 0, 300);
+            gradientEmerald.addColorStop(0, 'rgba(16, 185, 129, 0.85)'); // emerald-500
+            gradientEmerald.addColorStop(1, 'rgba(16, 185, 129, 0.25)');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['เฉลี่ยปี 2026', 'พฤศจิกายน 2569'],
+                    datasets: [{
+                        label: 'อัตราการมาทำงาน (%)',
+                        data: [98.55, 98.20],
+                        backgroundColor: [
+                            gradientBlue,
+                            gradientEmerald
+                        ],
+                        borderColor: [
+                            'rgb(37, 99, 235)', // blue-600
+                            'rgb(5, 150, 105)'  // emerald-600
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        barPercentage: 0.55
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y.toFixed(2) + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 95,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'เปอร์เซ็นต์ (%)'
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1200,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        });
+    </script>
+
+<a href="kaize.html" style="position: fixed; bottom: 20px; right: 20px; background-color: #0d6efd; color: white; padding: 10px 20px; text-decoration: none; border-radius: 30px; font-weight: bold; box-shadow: 2px 2px 5px rgba(0,0,0,0.3); z-index: 9999;">
+    หน้าถัดไป (Kaizen) ➜
+
+</body>
+</html>

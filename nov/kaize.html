@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaizen Executive Dashboard - พฤศจิกายน 2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-gradient: linear-gradient(135deg, #0b1120 0%, #0f172a 50%, #172033 100%);
+    --card-bg: rgba(30, 41, 59, 0.65);
+    --card-border: rgba(148, 163, 184, 0.15);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-cyan: #38bdf8;
+    --accent-blue: #3b82f6;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+    --glass-blur: blur(14px);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: 'Prompt', 'Leelawadee UI', 'Tahoma', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 20px 48px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .title-group h1 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ffffff 0%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+  }
+
+  .title-group .subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 2px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .badge-period {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent-cyan);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+
+  .btn-print {
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 0.88rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-print:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5);
+  }
+
+  /* Alert Banner */
+  .alert-banner {
+    background: linear-gradient(90deg, rgba(244, 63, 94, 0.18) 0%, rgba(245, 158, 11, 0.15) 100%);
+    border: 1px solid rgba(244, 63, 94, 0.45);
+    border-left: 5px solid var(--accent-rose);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .alert-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+
+  .alert-text strong {
+    color: #fda4af;
+    font-size: 1.02rem;
+    display: block;
+  }
+
+  .alert-text span {
+    color: #e2e8f0;
+    font-size: 0.9rem;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px;
+    backdrop-filter: var(--glass-blur);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  .kpi-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+  }
+
+  .kpi-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .kpi-card.highlight-zero {
+    border-color: rgba(244, 63, 94, 0.45);
+    background: linear-gradient(145deg, rgba(244, 63, 94, 0.14), rgba(30, 41, 59, 0.75));
+  }
+
+  .kpi-label {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
+  .kpi-value {
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 6px 0 4px;
+  }
+
+  .kpi-card.highlight-zero .kpi-value {
+    color: var(--accent-rose);
+  }
+
+  .kpi-card.accent-cyan .kpi-value {
+    color: var(--accent-cyan);
+  }
+
+  .kpi-card.accent-emerald .kpi-value {
+    color: var(--accent-emerald);
+  }
+
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* Two-Column Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .card-title {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #f1f5f9;
+  }
+
+  .card-title span.tag {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    background: rgba(15, 23, 42, 0.6);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* Monthly Vertical Bar Chart */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 210px;
+    padding-top: 22px;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+  }
+
+  .bar-val {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--accent-cyan);
+  }
+
+  .bar-fill {
+    width: 100%;
+    max-width: 38px;
+    background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+    border-radius: 6px 6px 0 0;
+    transition: height 0.5s ease;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+  }
+
+  .bar-col.is-zero .bar-val {
+    color: var(--accent-rose);
+  }
+
+  .bar-col.is-zero .bar-fill {
+    background: var(--accent-rose);
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.4);
+  }
+
+  .bar-col.is-current .bar-lbl {
+    color: #fda4af;
+    font-weight: 700;
+  }
+
+  .bar-lbl {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    white-space: nowrap;
+  }
+
+  /* Horizontal Progress Bars */
+  .h-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .h-item {
+    display: grid;
+    grid-template-columns: minmax(135px, 42%) 1fr 36px;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+  }
+
+  .h-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #e2e8f0;
+  }
+
+  .rank-badge {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    margin-right: 6px;
+    background: rgba(148, 163, 184, 0.18);
+    color: var(--text-muted);
+  }
+
+  .rank-1 { background: rgba(245, 158, 11, 0.25); color: #fcd34d; }
+  .rank-2 { background: rgba(203, 213, 225, 0.25); color: #f1f5f9; }
+  .rank-3 { background: rgba(217, 119, 6, 0.25); color: #fdba74; }
+
+  .h-track {
+    height: 10px;
+    background: rgba(15, 23, 42, 0.75);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .h-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #38bdf8);
+    border-radius: 999px;
+  }
+
+  .h-bar.cat-color {
+    background: linear-gradient(90deg, #059669, #34d399);
+  }
+
+  .h-count {
+    text-align: right;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+
+  /* Executive Action List */
+  .exec-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .exec-list li {
+    background: rgba(15, 23, 42, 0.5);
+    border-left: 3px solid var(--accent-cyan);
+    padding: 11px 14px;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+  }
+
+  .exec-list li.warn-item {
+    border-left-color: var(--accent-rose);
+  }
+
+  .exec-list li strong {
+    color: #ffffff;
+  }
+
+  /* Table & Filters */
+  .filter-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .filter-bar input,
+  .filter-bar select {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+  }
+
+  .filter-bar input {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .filter-bar input:focus,
+  .filter-bar select:focus {
+    border-color: var(--accent-cyan);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    min-width: 820px;
+  }
+
+  thead {
+    background: rgba(15, 23, 42, 0.85);
+  }
+
+  th {
+    padding: 12px 14px;
+    text-align: left;
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px 14px;
+    border-top: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+
+  tbody tr:hover {
+    background: rgba(56, 189, 248, 0.06);
+  }
+
+  .pos-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .status-pill {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .status-done {
+    background: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+
+  .status-pending {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .table-footer {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin-top: 32px;
+  }
+
+  @media print {
+    body { background: #ffffff; color: #0f172a; }
+    .card, .alert-banner { background: #ffffff; border: 1px solid #cbd5e1; box-shadow: none; }
+    .title-group h1 { -webkit-text-fill-color: #0f172a; }
+    .btn-print, .filter-bar { display: none; }
+    .kpi-value, .h-name, td { color: #0f172a !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="title-group">
+      <h1>รายงานสรุปผลหัวข้อส่ง Kaizen</h1>
+      <div class="subtitle">ประจำเดือนพฤศจิกายน 2569 · เปรียบเทียบสถิติสะสม 11 เดือน (ม.ค. – พ.ย. 2569)</div>
+    </div>
+    <div class="header-actions">
+      <span class="badge-period">ประจำเดือน พ.ย. 2569</span>
+      <button class="btn-print" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button>
+    </div>
+  </header>
+
+  <div class="alert-banner">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-text">
+      <strong>เดือนพฤศจิกายน 2569 ไม่มีพนักงานส่งหัวข้อไคเซ็น (0 หัวข้อ)</strong>
+      <span>ไม่มีการส่งหัวข้อต่อเนื่องเป็นเดือนที่ 3 ติดต่อกัน (กันยายน – พฤศจิกายน 2569) จำเป็นต้องเร่งกระตุ้นการมีส่วนร่วมก่อนปิดปีงบประมาณ</span>
+    </div>
+  </div>
+
+  <section class="kpi-grid" id="kpi-container"></section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-title">
+        สถิติการส่งหัวข้อรายเดือน (2569)
+        <span class="tag">ม.ค. – พ.ย. 2569</span>
+      </div>
+      <div class="bar-chart" id="monthly-chart"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        ผู้เสนอหัวข้อสูงสุด (สะสม)
+        <span class="tag">Top Contributors</span>
+      </div>
+      <div class="h-list" id="top-people"></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-title">
+        สัดส่วนประเภทข้อเสนอแนะ
+        <span class="tag">1 หัวข้อเลือกได้หลายประเภท</span>
+      </div>
+      <div class="h-list" id="top-cats"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        บทวิเคราะห์และข้อเสนอแนะเชิงบริหาร
+        <span class="tag">Action Plan</span>
+      </div>
+      <ul class="exec-list">
+        <li class="warn-item"><strong>เฝ้าระวังความต่อเนื่อง:</strong> เดือน พ.ย. 2569 มียอดส่ง <strong>0 หัวข้อ</strong> ต่อเนื่องจาก ก.ย. และ ต.ค. (หยุดชะงักรวม 3 เดือนเต็ม)</li>
+        <li><strong>ภาพรวมสะสม 11 เดือน:</strong> มีหัวข้อส่งเข้าสู่ระบบรวม <strong>33 หัวข้อ</strong> จากผู้เสนอ 16 คน โดยช่วงสูงสุดคือเดือน ม.ค. (7 หัวข้อ) และส่งล่าสุดเดือน ส.ค. (3 หัวข้อ)</li>
+        <li><strong>การติดตามปิดงาน:</strong> มีหัวข้อที่ระบุสถานะ "สมบูรณ์" เพียง <strong>1 หัวข้อ</strong> (3%) ควรเร่งติดตามความคืบหน้าของอีก 32 หัวข้อที่ค้างอยู่</li>
+        <li><strong>แผนกระตุ้นเดือนสุดท้าย (ธ.ค. 2569):</strong> แนะนำให้หัวหน้าแผนกจัดกิจกรรม Big Cleaning / Kaizen Day หรือมอบรางวัลส่งท้ายปีเพื่อกระตุ้นยอดส่งในเดือนธันวาคม</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      ทะเบียนหัวข้อ Kaizen ทั้งหมด (ม.ค. – พ.ย. 2569)
+      <span class="tag">ค้นหาและกรองข้อมูลได้</span>
+    </div>
+    <div class="filter-bar">
+      <input type="text" id="search-input" placeholder="🔍 ค้นหาชื่อผู้เสนอ, ชื่อเรื่อง, เลขที่เอกสาร หรือสถานที่...">
+      <select id="month-filter">
+        <option value="0">แสดงทุกเดือน (ทั้งหมด 33 หัวข้อ)</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>เลขที่</th>
+            <th>วันที่ส่ง</th>
+            <th>ผู้เสนอ / ตำแหน่ง</th>
+            <th>เรื่องที่เสนอแนะ</th>
+            <th>สถานที่</th>
+            <th>สถานะ</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+    <div class="table-footer">
+      <span id="record-count"></span>
+      <span>อัปเดตข้อมูลล่าสุด: ธันวาคม 2569</span>
+    </div>
+  </section>
+
+  <footer>
+    ระบบรายงานสรุปผลการดำเนินงาน Kaizen ประจำเดือนพฤศจิกายน 2569
+  </footer>
+</div>
+
+<script>
+const DATA = {
+  items: [
+    {no:1,id:"KZ-2601-02",date:"19/1/2569",m:1,who:"นางสาว ภคพร สีแวงนอก",pos:"หัวหน้าแผนกบัญชี/การเงิน",title:"ส่วนลดพิเศษชำระเงินตามเงื่อนไข",loc:"สำนักงาน",done:false},
+    {no:2,id:"KZ-2601-03",date:"23/1/2569",m:1,who:"นางสาว วิญารัตน์ พิบาลขัน",pos:"ผู้จัดการฝ่ายบริหาร",title:"การจัดการสินค้า Dead Stock",loc:"คลังสินค้า",done:false},
+    {no:3,id:"KZ-2601-04",date:"20/1/2569",m:1,who:"นางสาว วิชิตา สีแวงนอก",pos:"พนักงานจัดซื้อ",title:"ปรับปรุงจุดสั่งซื้อสินค้า ROP",loc:"คลังสินค้า",done:false},
+    {no:4,id:"KZ-2601-05",date:"26/1/2569",m:1,who:"นางสาว ณัฐวริยา คงกล้า",pos:"หัวหน้าแผนกขาย",title:"การสื่อสารรับออเดอร์ผิดพลาด",loc:"สำนักงาน",done:false},
+    {no:5,id:"KZ-2601-06",date:"21/1/2569",m:1,who:"นาย ธงชัย คุยดี",pos:"ผู้จัดการฝ่ายปฏิบัติการ",title:"ความปลอดภัยการใช้งานของบันไดขึ้นท่อ",loc:"บันไดขึ้นของหน้าชั้นท่อpvc ร้านพัฒนาสิน",done:false},
+    {no:6,id:"KZ-2601-07",date:"28/1/2569",m:1,who:"นางสาว หนึ่งฤทัย บุตรดีคำ",pos:"พนักงานขายปลีก",title:"ลดหนี้สินค้าขายปลีกหน้าร้าน",loc:"ขายปลีกหน้าร้าน",done:false},
+    {no:7,id:"KZ-2601-08",date:"23/1/2569",m:1,who:"นาย วิชัย ทองเหล็ก",pos:"พนักงานขับรถ",title:"จัดเรียงอุปกรณ์น้ำไทย ตามหมวดหมู่/ตามขนาด",loc:"โกดังลูกเก่า",done:false},
+    {no:8,id:"KZ-2602-09",date:"16/2/2569",m:2,who:"นางสาว วิญารัตน์ พิบาลขัน",pos:"ผู้จัดการฝ่ายบริหาร",title:"ทำแคตตาล็อกสินค้าในรูปแบบ E-Flipbook เพื่อเพิ่มประสิทธิภาพการขาย",loc:"สำนักงาน",done:true},
+    {no:9,id:"KZ-2602-10",date:"23/2/2569",m:2,who:"นางสาว สุวนันท์ คามะเชียงพิณ",pos:"พนักงานขายส่ง",title:"การปรับปรุงการจัดเก็บท่อ PVC เพื่อเพิ่มความปลอดภัยและลดเวลาการทำงาน",loc:"ชั้นวางท่อ PVC โซนคลังสินค้า",done:false},
+    {no:10,id:"KZ-2602-11",date:"26/2/2569",m:2,who:"นางสาว อภิรักษ์ ชั้นงาม",pos:"พนักงานบัญชี / การเงิน",title:"ปัญหาการทวงหนี้",loc:"สำนักงาน",done:false},
+    {no:11,id:"KZ-2603-12",date:"9/3/2569",m:3,who:"นางสาว น้ำทิพย์ ทุมสิทธิ์",pos:"หัวหน้าขายสาขาหนองคาย",title:"การจัดหมวดหมู่สินค้าใหม่",loc:"พัฒนาสิน หนองคาย",done:false},
+    {no:12,id:"KZ-2603-13",date:"10/3/2569",m:3,who:"นางสาว วิชิตา สีแวงนอก",pos:"พนักงานจัดซื้อ",title:"เคลมท่อชำรุดส่งคืนโรงงาน",loc:"ชั้นวางท่อ PVC",done:false},
+    {no:13,id:"KZ-2603-14",date:"21/3/2569",m:3,who:"นางสาว ณัฐวริยา คงกล้า",pos:"หัวหน้าแผนกขาย",title:"การจัดเรียงสินค้าตามโซน/หมวดหมู่",loc:"หน้าร้าน พัฒนาสิน",done:false},
+    {no:14,id:"KZ-2603-15",date:"23/3/2569",m:3,who:"นางสาว วิญารัตน์ พิบาลขัน",pos:"ผู้จัดการฝ่ายบริหาร",title:"การนำระบบนับสินค้าแบบปิดตัวเลข มาใช้ในการรับท่อพีวีซี",loc:"สำนักงาน / ชั้นวางท่อพีวีซี",done:false},
+    {no:15,id:"KZ-2603-16",date:"20/3/2569",m:3,who:"นาย หนุ่ย วงศ์ใหญ่",pos:"พนักงานจัดส่ง",title:"ปรับปรุงพื้นที่จัดเก็บสกรู-น็อต",loc:"โกดังลูกเก่า",done:false},
+    {no:16,id:"KZ-2603-17",date:"28/3/2569",m:3,who:"นางสาว ภคพร สีแวงนอก",pos:"หัวหน้าแผนกบัญชี/การเงิน",title:"วางบิลฉับไว ใส่ใจข้อมูล",loc:"สำนักงาน",done:false},
+    {no:17,id:"KZ-2604-18",date:"18/4/2569",m:4,who:"นางสาว น้ำทิพย์ ทุมสิทธิ์",pos:"หัวหน้าขายสาขาหนองคาย",title:"จัดโปรส่งเสริมการขาย สินค้าที่บรรจุภัณฑ์ซีด กรอบ แตก",loc:"พัฒนาสิน หนองคาย",done:false},
+    {no:18,id:"KZ-2604-19",date:"21/4/2569",m:4,who:"นางสาว วิญารัตน์ พิบาลขัน",pos:"ผู้จัดการฝ่ายบริหาร",title:"การเพิ่มจุดตรวจสอบคุณภาพ (QC) ท่อ PVC ก่อนนำขึ้นรถจัดส่งเพื่อลดปัญหาการเคลมสินค้า",loc:"พื้นที่จัดเตรียมสินค้า / คลังสินค้า",done:false},
+    {no:19,id:"KZ-2605-20",date:"9/5/2569",m:5,who:"นาย พัฒน์พงษ์ ทองขัน",pos:"พนักงานขายหนองคาย",title:"ชั้นจัดเก็บท่อพีวีซี สาขาหนองคาย",loc:"พัฒนาสิน หนองคาย",done:false},
+    {no:20,id:"KZ-2605-21",date:"12/5/2569",m:5,who:"นางสาว ณัฐวริยา คงกล้า",pos:"หัวหน้าแผนกขาย",title:"จัดแยกตะปูคอนกรีต และแพ็คสินค้าที่กล่องบรรจุภัณฑ์ใหม่",loc:"โกดัง พัฒนาสิน",done:false},
+    {no:21,id:"KZ-2605-22",date:"18/5/2569",m:5,who:"นางสาว วิชิตา สีแวงนอก",pos:"พนักงานจัดซื้อ",title:"การปรับปรุงกระบวนการประกาศสินค้าทดแทนให้รวดเร็วและเป็นมาตรฐาน",loc:"ระบบสื่อสารภายในองค์กร (ไลน์กลุ่ม)",done:false},
+    {no:22,id:"KZ-2605-23",date:"20/5/2569",m:5,who:"นางสาว ภคพร สีแวงนอก",pos:"หัวหน้าแผนกบัญชี/การเงิน",title:"การติดตามสถานะการจัดส่งใบกำกับภาษี",loc:"สำนักงานพัฒนาสิน",done:false},
+    {no:23,id:"KZ-2605-24",date:"23/5/2569",m:5,who:"นาย หนุ่ย วงศ์ใหญ่",pos:"พนักงานจัดส่ง",title:"ปรับปรุงแสงสว่างในคลังสินค้า",loc:"คลังสินค้า",done:false},
+    {no:24,id:"KZ-2606-25",date:"18/6/2569",m:6,who:"นางสาว น้ำทิพย์ ทุมสิทธิ์",pos:"พนักงานขายหนองคาย",title:"จัดระเบียบหมวดหมู่สินค้าอุปกรณ์ PVC และสินค้าอื่น ๆ",loc:"พัฒนาสิน หนองคาย",done:false},
+    {no:25,id:"KZ-2607-26",date:"8/7/2569",m:7,who:"นางสาว น้ำทิพย์ ทุมสิทธิ์",pos:"พนักงานขายหนองคาย",title:"การนำกระดาษที่ใช้แล้ว 1 หน้า นำกลับมาใช้งานรีไซเคิล",loc:"พัฒนาสิน หนองคาย",done:false},
+    {no:26,id:"KZ-2607-27",date:"9/7/2569",m:7,who:"นางสาว ณัฐวริยา คงกล้า",pos:"หัวหน้าแผนกขาย",title:"จัดวางชั้นท่อน้ำไทย ที่ป่นกัน และแยกช่องย่อยท่อไม่เต็มมัด",loc:"ชั้นท่อพีวีซี หน้าโกดัง พัฒนาสิน",done:false},
+    {no:27,id:"KZ-2607-28",date:"20/7/2569",m:7,who:"นาย วิชัย ทองเหล็ก / นาย สุรชัย สมสนุก / นาย นาวี มอโท",pos:"พนักงานจัดส่ง",title:"การจัดเรียงและแยกหมวดหมู่ไม้ฝา",loc:"พื้นที่คลังสินค้า / โซนจัดเก็บไม้ฝา",done:false},
+    {no:28,id:"KZ-2607-29",date:"23/7/2569",m:7,who:"นาย วิชัย ทองเหล็ก / นาย สุรชัย สมสนุก",pos:"พนักงานจัดส่ง",title:"การจัดการลังสินค้าและติดป้ายระบุสถานะเพื่อลดความซ้ำซ้อนและประหยัดเวลา",loc:"พื้นที่คลังสินค้า / จุดจัดเก็บอุปกรณ์",done:false},
+    {no:29,id:"KZ-2607-30",date:"28/7/2569",m:7,who:"นางสาว วิชิตา สีแวงนอก",pos:"พนักงานจัดซื้อ",title:"การปรับปรุงกระบวนการจัดเก็บดอกสว่านเพื่อความรวดเร็วในการปฏิบัติงาน",loc:"พื้นที่จัดเก็บดอกสว่าน (สำนักงาน)",done:false},
+    {no:30,id:"KZ-2607-31",date:"28/7/2569",m:7,who:"นางสาว ภคพร สีแวงนอก",pos:"หัวหน้าแผนกบัญชี/การเงิน",title:"ปรับปรุงการจัดเรียงแฟ้มเอกสารบิลซื้อตามลำดับตัวอักษร ก–ฮ เพื่อลดเวลาค้นหาและจัดเก็บเอกสาร",loc:"สำนักงาน / ออฟฟิศ",done:false},
+    {no:31,id:"KZ-2608-32",date:"20/8/2569",m:8,who:"นาย ชัยพร อร่ามเรือง",pos:"กรรมการผู้จัดการ",title:"เปลี่ยนการดึงข้อมูลยอดขายจาก SML ลง Excel เป็นการใช้ AI Agent ทำงานอัตโนมัติ",loc:"สำนักงาน / ออฟฟิศ",done:false},
+    {no:32,id:"KZ-2608-33",date:"24/8/2569",m:8,who:"นางสาว วิญารัตน์ พิบาลขัน",pos:"ผู้จัดการฝ่ายบริหาร",title:"การนำระบบสมาชิกสะสมแต้มใน Line OA มาใช้เพื่อเพิ่มยอดขายและสร้างฐานลูกค้าประจำ",loc:"จุดชำระเงิน (แคชเชียร์ขายปลีก)",done:false},
+    {no:33,id:"KZ-2608-34",date:"29/8/2569",m:8,who:"นาง เกศณี อร่ามเรือง",pos:"กรรมการบริหาร",title:"Digital Promotion – เปลี่ยนพื้นที่รอ ให้เป็นพื้นที่ขาย",loc:"หน้าร้าน พัฒนาสิน",done:false}
+  ],
+  months: [7, 3, 6, 2, 5, 1, 6, 3, 0, 0, 0],
+  monthNames: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.'],
+  people: [
+    ["นางสาว วิญารัตน์ พิบาลขัน", 5],
+    ["นางสาว ภคพร สีแวงนอก", 4],
+    ["นางสาว วิชิตา สีแวงนอก", 4],
+    ["นางสาว ณัฐวริยา คงกล้า", 4],
+    ["นางสาว น้ำทิพย์ ทุมสิทธิ์", 4],
+    ["นาย วิชัย ทองเหล็ก", 3],
+    ["นาย หนุ่ย วงศ์ใหญ่", 2],
+    ["นาย สุรชัย สมสนุก", 2]
+  ],
+  cats: [
+    ["เพิ่มคุณภาพ", 22],
+    ["ลดเวลางาน", 22],
+    ["ยอดขาย", 10],
+    ["สิ่งแวดล้อม", 8],
+    ["ลดต้นทุน", 4],
+    ["นวัตกรรมใหม่", 3],
+    ["เพิ่มความปลอดภัย", 2],
+    ["5ส", 2]
+  ],
+  total: 33,
+  done: 1
+};
+
+function esc(str) {
+  return String(str).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+// Render KPIs
+const kpis = [
+  { label: 'หัวข้อส่งเดือน พ.ย. 2569', val: '0', sub: 'ไม่มีพนักงานส่งหัวข้อ', cls: 'highlight-zero' },
+  { label: 'เดือนที่ไม่มียอดส่งต่อเนื่อง', val: '3', sub: 'ก.ย. · ต.ค. · พ.ย. 2569', cls: 'highlight-zero' },
+  { label: 'หัวข้อสะสม (ม.ค. – พ.ย.)', val: DATA.total, sub: 'จากผู้เสนอทั้งหมด 16 คน', cls: 'accent-cyan' },
+  { label: 'ดำเนินการสมบูรณ์แล้ว', val: DATA.done, sub: 'รอดำเนินการ/ติดตาม 32 หัวข้อ', cls: 'accent-emerald' }
+];
+
+document.getElementById('kpi-container').innerHTML = kpis.map(k => `
+  <div class="card kpi-card ${k.cls}">
+    <div class="kpi-label">${k.label}</div>
+    <div class="kpi-value">${k.val}</div>
+    <div class="kpi-sub">${k.sub}</div>
+  </div>
+`).join('');
+
+// Render Monthly Bar Chart
+const maxMonth = Math.max(...DATA.months);
+document.getElementById('monthly-chart').innerHTML = DATA.months.map((val, idx) => {
+  const heightPct = val > 0 ? Math.round((val / maxMonth) * 76) : 3;
+  const isZero = val === 0 ? 'is-zero' : '';
+  const isCurrent = idx === 10 ? 'is-current' : '';
+  return `
+    <div class="bar-col ${isZero} ${isCurrent}">
+      <div class="bar-val">${val}</div>
+      <div class="bar-fill" style="height:${heightPct}%"></div>
+      <div class="bar-lbl">${DATA.monthNames[idx]}</div>
+    </div>
+  `;
+}).join('');
+
+// Render Top People
+const maxPerson = DATA.people[0][1];
+document.getElementById('top-people').innerHTML = DATA.people.map((p, i) => {
+  const rankCls = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : '';
+  const pct = (p[1] / maxPerson) * 100;
+  return `
+    <div class="h-item">
+      <div class="h-name" title="${esc(p[0])}"><span class="rank-badge ${rankCls}">${i + 1}</span>${esc(p[0])}</div>
+      <div class="h-track"><div class="h-bar" style="width:${pct}%"></div></div>
+      <div class="h-count">${p[1]}</div>
+    </div>
+  `;
+}).join('');
+
+// Render Top Categories
+const maxCat = DATA.cats[0][1];
+document.getElementById('top-cats').innerHTML = DATA.cats.map(c => {
+  const pct = (c[1] / maxCat) * 100;
+  return `
+    <div class="h-item">
+      <div class="h-name">${esc(c[0])}</div>
+      <div class="h-track"><div class="h-bar cat-color" style="width:${pct}%"></div></div>
+      <div class="h-count">${c[1]}</div>
+    </div>
+  `;
+}).join('');
+
+// Populate Month Dropdown
+const monthSelect = document.getElementById('month-filter');
+DATA.monthNames.forEach((name, i) => {
+  const opt = document.createElement('option');
+  opt.value = i + 1;
+  opt.textContent = `เดือน ${name} 2569 (${DATA.months[i]} หัวข้อ)`;
+  monthSelect.appendChild(opt);
+});
+
+// Render Table
+function renderTable() {
+  const query = document.getElementById('search-input').value.trim().toLowerCase();
+  const selectedMonth = Number(monthSelect.value);
+
+  const filtered = DATA.items.filter(item => {
+    const matchMonth = !selectedMonth || item.m === selectedMonth;
+    const text = `${item.id} ${item.who} ${item.pos} ${item.title} ${item.loc}`.toLowerCase();
+    return matchMonth && text.includes(query);
+  });
+
+  const tbody = document.getElementById('table-body');
+  if (filtered.length === 0) {
+    const emptyMsg = [9, 10, 11].includes(selectedMonth)
+      ? `เดือน ${DATA.monthNames[selectedMonth - 1]} 2569 ไม่มีพนักงานส่งหัวข้อ Kaizen (0 หัวข้อ)`
+      : 'ไม่พบข้อมูลหัวข้อ Kaizen ที่ตรงกับคำค้นหา';
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;color:#94a3b8;">${emptyMsg}</td></tr>`;
+  } else {
+    tbody.innerHTML = filtered.map(item => `
+      <tr>
+        <td>${item.no}</td>
+        <td style="white-space:nowrap;font-weight:500;color:#38bdf8;">${esc(item.id)}</td>
+        <td style="white-space:nowrap;">${esc(item.date)}</td>
+        <td>
+          <div>${esc(item.who)}</div>
+          <div class="pos-sub">${esc(item.pos)}</div>
+        </td>
+        <td>${esc(item.title)}</td>
+        <td>${esc(item.loc)}</td>
+        <td>
+          <span class="status-pill ${item.done ? 'status-done' : 'status-pending'}">
+            ${item.done ? 'สมบูรณ์' : 'รอดำเนินการ'}
+          </span>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  document.getElementById('record-count').textContent = `แสดงข้อมูล ${filtered.length} จากทั้งหมด ${DATA.total} รายการ`;
+}
+
+document.getElementById('search-input').addEventListener('input', renderTable);
+monthSelect.addEventListener('change', renderTable);
+renderTable();
+</script>
+
+<a href="index.html" style="position: fixed; bottom: 20px; right: 20px; background-color: #198754; color: white; padding: 10px 20px; text-decoration: none; border-radius: 30px; font-weight: bold; box-shadow: 2px 2px 5px rgba(0,0,0,0.3); z-index: 9999;">
+    ⟲ กลับหน้าหลัก
+
+</body>
+</html>
